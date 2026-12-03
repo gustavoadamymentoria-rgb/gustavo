@@ -1,0 +1,42 @@
+{
+  "ref": "210",
+  "nome": "Cômoda",
+  "pdf": "Manual Comoda 210 2025.pdf",
+  "tempo_fabricante_min": 60,
+  "espaco": "2,00 × 2,00 m",
+  "ferramentas": ["Chave Phillips", "Martelo de borracha", "Martelo"],
+  "limites": { "tampo_kg": 25, "gaveta_kg": 5 },
+  "medidas_obs": "O PDF não traz as medidas das peças. O 3D usa medidas estimadas pelo desenho, só para mostrar a montagem.",
+  "pecas": {
+    "1": { "nome": "Lateral esquerda", "qtd": 1, "medida": null },
+    "2": { "nome": "Lateral direita", "qtd": 1, "medida": null },
+    "3": { "nome": "Tampo superior", "qtd": 1, "medida": null },
+    "4": { "nome": "Lateral da gaveta", "qtd": 20, "medida": null },
+    "5": { "nome": "Traseiro da gaveta", "qtd": 10, "medida": null },
+    "6": { "nome": "Frente da gaveta", "qtd": 10, "medida": null },
+    "7": { "nome": "Fundo da gaveta", "qtd": 10, "medida": null },
+    "8": { "nome": "Rodapé", "qtd": 2, "medida": null },
+    "9": { "nome": "Costa", "qtd": 3, "medida": null },
+    "10": { "nome": "Divisória", "qtd": 1, "medida": null },
+    "11": { "nome": "Tampo inferior", "qtd": 1, "medida": null },
+    "12": { "nome": "Travessa", "qtd": 1, "medida": null }
+  },
+  "ferragens": {
+    "A": { "lib": "parafuso-chata-3.5x40", "qtd": 10 },
+    "B": { "lib": "parafuso-flangeada-3.5x25", "qtd": 20 },
+    "C": { "lib": "cantoneira-18x18", "qtd": 23 },
+    "D": { "lib": "cavilha-6x30", "qtd": 46 },
+    "E": { "lib": "prego-anelado-10x10", "qtd": 160 },
+    "F": { "lib": "prego-10x10", "qtd": 64 },
+    "H": { "lib": "sapata-l-40", "qtd": 4 },
+    "J": { "lib": "cola-bisnaga", "qtd": 2 },
+    "M": { "lib": "puxador-96", "qtd": 10 },
+    "P": { "lib": "corredica-plastica", "qtd": 16 },
+    "Q": { "lib": "rolete", "qtd": 4 },
+    "R": { "lib": "parafuso-flangeada-3.5x20", "qtd": 4 },
+    "S": { "lib": "parafuso-chata-3.5x12", "qtd": 46 },
+    "T": { "lib": "porca-plastica", "qtd": 2 },
+    "U": { "lib": "corredica-plastica-fina", "qtd": 1 },
+    "V": { "lib": "sapata-u-15", "qtd": 2 }
+  }
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Manuais de montagem · Evidência Móveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+  /* Painel de manuais da Evidencia: busca e filtro no topo, cartoes de produto em grade, ajuda no rodape. Cores da marca: azul e amarelo da logo. */
+  :root {
+    --bg: #f4f5f9; --card: #ffffff; --ink: #1a1d3a; --muted: #5d6280; --line: #dfe2ee;
+    --navy: #22286f; --yellow: #ffe600; --soft: #e9ebf6;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  header { background: var(--card); border-bottom: 4px solid var(--yellow); }
+  header .wrap { display: flex; align-items: center; gap: 20px; padding-block: 18px; flex-wrap: wrap; }
+  header img { height: 58px; width: auto; display: block; }
+  header .t { border-left: 1px solid var(--line); padding-left: 20px; }
+  header h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: 0.01em; color: var(--navy); text-transform: uppercase; line-height: 1; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .find { background: var(--navy); color: #fff; }
+  .find .wrap { padding-block: 22px; display: grid; gap: 14px; }
+  .search { position: relative; }
+  .search input { width: 100%; height: 54px; border: 0; border-radius: 10px; padding: 0 18px 0 50px; font: 500 17px var(--body); color: var(--ink); background: #fff; }
+  .search input:focus-visible { outline: 3px solid var(--yellow); }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; font: 600 14.5px var(--body); cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+  main .wrap { padding-block: 26px 10px; }
+  .count { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .pic { position: relative; aspect-ratio: 4 / 3; background: var(--soft); display: grid; place-items: center; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pic svg { width: 62%; height: auto; }
+  .badge { position: absolute; top: 10px; left: 10px; font: 600 12px var(--body); letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+  .badge.on { background: var(--yellow); color: var(--navy); }
+  .badge.ex { background: #fff; color: var(--muted); border: 1px solid var(--line); }
+  .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .info h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.05; color: var(--navy); text-transform: uppercase; }
+  .ref { font-weight: 600; color: var(--ink); font-size: 15px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .open { margin-top: auto; height: 46px; border-radius: 9px; border: 0; background: var(--navy); color: #fff; font: 600 15.5px var(--body); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+  .open.ex { background: var(--soft); color: var(--muted); }
+  .open:focus-visible, .chips button:focus-visible, .help a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .empty { padding: 40px 0; color: var(--muted); text-align: center; }
+  .help { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0 10px; }
+  .help > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; gap: 16px; align-items: center; }
+  .help b { display: block; font-family: var(--display); font-size: 21px; text-transform: uppercase; color: var(--navy); }
+  .help p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  .help a { margin-left: auto; white-space: nowrap; height: 42px; padding: 0 16px; border-radius: 9px; background: var(--yellow); color: var(--navy); font-weight: 600; display: flex; align-items: center; text-decoration: none; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 18px 16px 28px; }
+  .toast { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14.5px; max-width: calc(100% - 32px); }
+  [hidden] { display: none !important; }
+  @media (max-width: 720px) {
+    header img { height: 44px; }
+    header .t { border-left: 0; padding-left: 0; width: 100%; }
+    header h1 { font-size: 25px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .info { padding: 10px 12px 12px; }
+    .info h2 { font-size: 19px; }
+    .meta { font-size: 13px; }
+    .open { height: 42px; font-size: 14px; }
+    .help { grid-template-columns: 1fr; }
+    .help > div { flex-wrap: wrap; }
+    .help a { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="img/logo-evidencia.jpg" alt="Evidência Móveis">
+    <div class="t"><h1>Manuais de montagem</h1><p>Monte com o guia em 3D: etapa por etapa, com o código de cada peça.</p></div>
+  </div>
+</header>
+<section class="find">
+  <div class="wrap">
+    <label class="search" for="q">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22286f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Nome ou referência, ex.: 210" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por linha"></div>
+  </div>
+</section>
+<main>
+  <div class="wrap">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nenhum manual encontrado. Confira a referência na etiqueta da caixa.</p>
+    <div class="help">
+      <div>
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="6" fill="#e9ebf6"/><g fill="#22286f"><rect x="8" y="8" width="11" height="11"/><rect x="27" y="8" width="11" height="11"/><rect x="8" y="27" width="11" height="11"/><rect x="27" y="27" width="5" height="5"/><rect x="33" y="33" width="5" height="5"/><rect x="27" y="35" width="3" height="3"/></g></svg>
+        <div><b>QR na caixa</b><p>Aponte a câmera do celular para o QR da embalagem e o manual daquele móvel abre direto.</p></div>
+      </div>
+      <div>
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="6" fill="#e9ebf6"/><path d="M14 31l2-6a10 10 0 1 1 4 4z" fill="none" stroke="#22286f" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div><b>Faltou uma peça?</b><p>No guia, toque na peça e peça pelo código. A mensagem vai pronta para a assistência.</p></div>
+        <a href="#" id="sac">Assistência</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Evidência Móveis · Guias de montagem em 3D</footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+// Painel demonstrativo: so a Comoda Ref. 210 tem guia pronto; os outros cartoes sao exemplos de como a lista vai ficar.
+const SVG = {
+  roupeiro: '<rect x="14" y="6" width="92" height="76" rx="2"/><path d="M45 6v76M75 6v76M41 40v10M49 40v10M71 40v10M79 40v10M14 82v4M106 82v4"/>',
+  roupeiro3: '<rect x="22" y="6" width="76" height="76" rx="2"/><path d="M47 6v76M72 6v76M43 40v10M68 40v10M76 40v10"/>',
+  rack: '<rect x="6" y="40" width="108" height="34" rx="2"/><path d="M42 40v34M78 40v34M24 54h8M88 54h8M10 74v6M110 74v6"/><rect x="34" y="12" width="52" height="24" rx="2"/>',
+  painel: '<rect x="10" y="6" width="100" height="70" rx="2"/><rect x="30" y="18" width="60" height="34" rx="2"/><path d="M16 64h88"/>',
+  cabeceira: '<rect x="30" y="26" width="60" height="50" rx="2"/><path d="M30 43h60M30 60h60M54 35h12M54 52h12M54 68h12M34 76v6M86 76v6"/>',
+  sapateira: '<rect x="28" y="8" width="64" height="74" rx="2"/><path d="M28 32h64M28 56h64M54 18h12M54 42h12M54 66h12"/>',
+  escrivaninha: '<path d="M8 34h104M14 34v48M106 34v48"/><rect x="70" y="34" width="36" height="30"/><path d="M80 48h16"/>',
+  comoda4: '<rect x="26" y="10" width="68" height="70" rx="2"/><path d="M26 27h68M26 44h68M26 61h68M53 18h14M53 35h14M53 52h14M53 70h14"/>',
+};
+const ITENS = [
+  { nome: "Cômoda", ref: "210", linha: "Cômodas", etapas: 11, tempo: 60, img: "img/comoda-210.jpg", url: "guia-cliente.html" },
+  { nome: "Roupeiro 6 portas", linha: "Roupeiros", svg: "roupeiro" },
+  { nome: "Cômoda 4 gavetas", linha: "Cômodas", svg: "comoda4" },
+  { nome: "Mesa de cabeceira", linha: "Quartos", svg: "cabeceira" },
+  { nome: "Sapateira", linha: "Quartos", svg: "sapateira" },
+  { nome: "Rack para TV", linha: "Salas", svg: "rack" },
+  { nome: "Painel para TV", linha: "Salas", svg: "painel" },
+  { nome: "Escrivaninha", linha: "Escritório", svg: "escrivaninha" },
+];
+const LINHAS = ["Todos", "Cômodas", "Roupeiros", "Quartos", "Salas", "Escritório"];
+const $ = (id) => document.getElementById(id);
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let linha = "Todos";
+
+LINHAS.forEach((l) => {
+  const b = document.createElement("button"); b.textContent = l; b.setAttribute("aria-pressed", String(l === linha));
+  b.onclick = () => { linha = l; [...$("chips").children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); };
+  $("chips").appendChild(b);
+});
+
+function card(it) {
+  const pic = it.img ? `<img src="${it.img}" alt="${it.nome} Ref. ${it.ref} montada">` : `<svg viewBox="0 0 120 90" fill="none" stroke="#22286f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SVG[it.svg]}</svg>`;
+  const ex = !it.url;
+  return `<article class="card">
+    <div class="pic">${pic}<span class="badge ${ex ? "ex" : "on"}">${ex ? "Exemplo" : "Guia 3D"}</span></div>
+    <div class="info">
+      <h2>${it.nome}</h2>
+      <span class="ref">${it.ref ? `Ref. ${it.ref}` : "Ref. da fábrica"}</span>
+      <span class="meta">${ex ? "Entra quando o PDF chegar" : `${it.etapas} etapas · ${it.tempo} min`}</span>
+      ${ex ? `<button class="open ex" data-ex="${it.nome}">Exemplo</button>` : `<a class="open" href="${it.url}">Abrir guia 3D</a>`}
+    </div>
+  </article>`;
+}
+function render() {
+  const q = norm($("q").value.trim());
+  const list = ITENS.filter((it) => (linha === "Todos" || it.linha === linha) && (!q || norm(`${it.nome} ${it.ref || ""} ${it.linha}`).includes(q)));
+  $("grid").innerHTML = list.map(card).join("");
+  $("count").textContent = `${list.length} ${list.length === 1 ? "manual" : "manuais"}`;
+  $("empty").hidden = list.length > 0;
+  document.querySelectorAll("[data-ex]").forEach((b) => (b.onclick = () => toast(`${b.dataset.ex}: exemplo de como a lista fica. O guia entra quando a fábrica mandar o PDF.`)));
+}
+let tt;
+function toast(msg) { $("toast").textContent = msg; $("toast").hidden = false; clearTimeout(tt); tt = setTimeout(() => ($("toast").hidden = true), 3200); }
+$("q").addEventListener("input", render);
+$("sac").onclick = (e) => { e.preventDefault(); toast("Na versão final, este botão abre o WhatsApp da assistência da Evidência."); };
+render();
+</script>
+</body>
+</html>

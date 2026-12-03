@@ -1,0 +1,1006 @@
+<meta charset="utf-8">
+<title>Cômoda Ref. 210 · Guia de montagem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Layout: palco 3D no meio, ficha da etapa a esquerda e controles a direita; no celular, palco em cima e ficha embaixo. */
+  :root {
+    --bg: #efe9df; --panel: #fbf8f3; --ink: #231d16; --muted: #6f6457; --line: #ddd3c4;
+    --accent: #b8692d; --accent-ink: #ffffff; --warn-bg: #fbeadf; --warn: #9b3d16; --chip: #f1e9dc;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #17130f; --panel: #211b16; --ink: #f1e9dd; --muted: #a99a88; --line: #3a3129;
+    --accent: #e08a45; --accent-ink: #1b120a; --warn-bg: #3a2016; --warn: #f2a27c; --chip: #2c241d; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #17130f; --panel: #211b16; --ink: #f1e9dd; --muted: #a99a88; --line: #3a3129;
+    --accent: #e08a45; --accent-ink: #1b120a; --warn-bg: #3a2016; --warn: #f2a27c; --chip: #2c241d; color-scheme: dark }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; overflow: hidden; }
+  .app { position: relative; height: 100%; display: grid; grid-template-columns: 340px 1fr 260px; }
+  #stage { position: relative; min-width: 0; grid-column: 2; grid-row: 1; overflow: hidden; }
+  #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  #lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #lines path { fill: none; stroke: #3b3026; stroke-width: 1.2; opacity: 0.75; }
+  #lines circle { fill: #b8692d; stroke: #fff; stroke-width: 1.5; }
+  .draw #lines path { stroke: #111; opacity: 0.9; }
+  .co { position: absolute; left: 0; top: 0; box-sizing: border-box; pointer-events: auto; cursor: pointer; height: 24px; line-height: 16px; padding: 4px 8px; border-radius: 4px; white-space: nowrap;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.02em; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
+  .co.part { background: #fbf8f3; color: #231d16; font-weight: 500; }
+  .co.part.L { border-right: 4px solid #b8692d; }
+  .co.part.R { border-left: 4px solid #b8692d; }
+  .co.hw { background: rgba(35,29,22,0.9); color: #fff; }
+  .co.tag { height: 22px; padding: 3px 7px; font-size: 11px; background: #fbf8f3; color: #231d16; border-bottom: 3px solid #b8692d; }
+  .co.tag.hw { background: rgba(35,29,22,0.9); color: #fff; border-bottom-color: #e08a45; }
+  .co.note { background: #b8692d; color: #fff; pointer-events: none; }
+  .draw .co.part, .draw .co.tag { background: #fff; box-shadow: 0 0 0 1px #111; }
+  .draw .co.hw { background: #111; }
+  .info { position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); display: flex; align-items: flex-start; gap: 12px;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px;
+    padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .info .ic { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1; color: var(--accent); min-width: 28px; text-align: center; }
+  .info b { display: block; font-size: 16px; }
+  .info small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .info button { border: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .info[hidden], .warn[hidden] { display: none; }
+  .hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-family: var(--mono); font-size: 11.5px;
+    color: #4a3d30; background: rgba(251,248,243,0.85); padding: 5px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+  aside { background: var(--panel); min-width: 0; overflow-y: auto; padding-block: 22px; }
+  .left { grid-column: 1; border-right: 1px solid var(--line); padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: 22px; }
+  .right { grid-column: 3; border-left: 1px solid var(--line); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-left: 20px;
+    display: flex; flex-direction: column; gap: 20px; }
+  .brand img { display: block; height: 54px; width: auto; max-width: 100%; margin: 0 auto 10px; background: #fff; padding: 5px 8px; border-radius: 6px; box-sizing: content-box; }
+  .brand { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .part { margin-top: 16px; display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 9px; }
+  .part:empty { display: none; }
+  .stepno { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; font-family: var(--display); }
+  .stepno b { font-size: 64px; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stepno span { font-size: 18px; color: var(--muted); letter-spacing: 0.04em; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.02; margin: 8px 0 12px; text-wrap: balance; text-transform: uppercase; letter-spacing: 0.01em; }
+  .txt { line-height: 1.55; max-width: 62ch; margin: 0; }
+  .src { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .warn { margin-top: 14px; padding: 10px 12px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-weight: 500; line-height: 1.4; font-size: 14px; }
+  .warn b { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 3px; }
+  h2 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 22px 0 8px; }
+  .refs { display: flex; flex-direction: column; gap: 6px; }
+  .ref { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; background: var(--chip);
+    border: 1px solid transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+  .ref:hover { border-color: var(--line); }
+  .ref.sel { border-color: var(--accent); }
+  .ref .c { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--accent); text-align: center; }
+  .ref .n { line-height: 1.25; min-width: 0; }
+  .ref .n small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .ref .q { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+  .ref .q small { display: block; font-size: 10.5px; color: var(--muted); }
+  .ref.hw .c { color: var(--ink); }
+  .grp { margin: 14px 0 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .tool { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .prog { display: grid; gap: 4px; }
+  .prog button { height: 10px; border: 0; border-radius: 2px; background: var(--line); cursor: pointer; padding: 0; }
+  .prog button.done { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .prog button.on { background: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pct { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ctrl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ctrl .play { grid-column: 1; grid-row: 1; }
+  #again { grid-column: 2; grid-row: 1; }
+  #prev { grid-column: 1; grid-row: 2; }
+  #next { grid-column: 2; grid-row: 2; }
+  .ctrl button { height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    font-family: var(--body); font-weight: 600; font-size: 15px; cursor: pointer; }
+  .ctrl button.play { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .ctrl button:disabled { opacity: 0.4; cursor: default; }
+  .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { height: 40px; border: 0; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; font-family: var(--body); font-size: 14px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+  .opts { display: flex; flex-direction: column; gap: 16px; }
+  .jump { display: grid; gap: 6px; }
+  .jump button { height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: var(--body);
+    font-weight: 600; font-size: 13.5px; cursor: pointer; text-align: left; padding: 0 12px; }
+  .jump button.on { border-color: var(--accent); color: var(--accent); }
+  .help { font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .help kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+  .dims { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.7; }
+  @media (max-width: 860px) {
+    body { overflow: auto; }
+    .app { height: auto; grid-template-columns: 1fr; grid-template-rows: 56vh auto auto; }
+    #stage { grid-column: 1; grid-row: 1; height: 56vh; }
+    .right { grid-column: 1; grid-row: 2; border-left: 0; border-bottom: 1px solid var(--line); gap: 14px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px; }
+    .left { grid-column: 1; grid-row: 3; border-right: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .help, .dims, .hint { display: none; }
+    .stepno b { font-size: 48px; }
+    h1 { font-size: 28px; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .jump { grid-template-columns: 1fr 1fr 1fr; }
+    .jump button { padding: 0 6px; text-align: center; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app" id="app">
+  <aside class="left" aria-live="polite">
+    <div class="brand">Guia do montador · Cômoda Ref. 210</div>
+    <div class="part" id="part"></div>
+    <div class="stepno"><b id="num">00</b><span id="of"></span></div>
+    <h1 id="title">Visão geral</h1>
+    <p class="txt" id="text"></p>
+    <div class="warn" id="warn" hidden></div>
+    <div class="src" id="src"></div>
+    <h2 id="refsTitle">Peças e ferragens</h2>
+    <div class="refs" id="refs"></div>
+    <div class="tool" id="tool"></div>
+  </aside>
+  <div id="stage"><div id="labels"><svg id="lines" aria-hidden="true"></svg></div><div class="info" id="info" hidden></div><div class="hint">Toque numa peça para destacar e ver o código</div></div>
+  <aside class="right">
+    <div>
+      <div class="prog" id="prog" aria-label="Etapas"></div>
+      <div class="pct" id="pct"></div>
+    </div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Etapa anterior">‹ Anterior</button>
+      <button id="play" class="play">Reproduzir</button>
+      <button id="again">Repetir etapa</button>
+      <button id="next" aria-label="Próxima etapa">Próxima ›</button>
+    </div>
+    <div class="opts">
+      <div>
+        <div class="lbl">Partes</div>
+        <div class="jump" id="jump"></div>
+      </div>
+      <div>
+        <div class="lbl">Vista</div>
+        <div class="seg" role="group" aria-label="Modo de vista">
+          <button id="mSala" aria-pressed="true">Sala</button>
+          <button id="mDraw" aria-pressed="false">Desenho</button>
+        </div>
+      </div>
+    </div>
+    <div class="help">Arraste para girar · role para aproximar · toque numa peça ou num item da lista para identificar · <kbd>←</kbd> <kbd>→</kbd> mudam de etapa.</div>
+    <div class="dims" id="dims"></div>
+  </aside>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ---------- dados: gerados por build.py a partir de biblioteca/ferragens.json e produto.json ----------
+/*<MARCA>*/const MARCA = null;/*</MARCA>*/
+/*<DADOS>*/const LIB = {"sapata-u-15": {"tipo": "sapata_u", "nome": "Sapata U 15 mm", "larg_mm": 15, "fonte": "Cômoda Ref. 210, pág. 2"}, "sapata-l-40": {"tipo": "sapata_l", "nome": "Sapata L 40 mm", "comp_mm": 40, "fonte": "Cômoda Ref. 210, pág. 2"}, "cola-bisnaga": {"tipo": "cola", "nome": "Cola (bisnaga)", "fonte": "Cômoda Ref. 210, pág. 2"}, "prego-anelado-10x10": {"tipo": "prego", "nome": "Prego anelado 10 × 10", "anelado": true, "medida": "10 × 10", "obs": "O manual não diz o comprimento em mm; o 3D usa 20 mm.", "fonte": "Cômoda Ref. 210, pág. 2"}, "puxador-96": {"tipo": "puxador", "nome": "Puxador 96 mm", "entre_furos_mm": 96, "fonte": "Cômoda Ref. 210, pág. 2"}, "porca-plastica": {"tipo": "porca", "nome": "Porca plástica", "fonte": "Cômoda Ref. 210, pág. 2"}, "parafuso-flangeada-3.5x25": {"tipo": "parafuso", "nome": "Parafuso 3,5 × 25 cabeça flangeada", "cabeca": "flangeada", "diam_mm": 3.5, "comp_mm": 25, "fonte": "Cômoda Ref. 210, pág. 2"}, "rolete": {"tipo": "rolete", "nome": "Rolete", "fonte": "Cômoda Ref. 210, pág. 2"}, "cavilha-6x30": {"tipo": "cavilha", "nome": "Cavilha 6 × 30", "diam_mm": 6, "comp_mm": 30, "fonte": "Cômoda Ref. 210, pág. 2"}, "corredica-plastica": {"tipo": "corredica", "nome": "Corrediça plástica", "fina": false, "fonte": "Cômoda Ref. 210, pág. 2"}, "cantoneira-18x18": {"tipo": "cantoneira", "nome": "Cantoneira 18 × 18", "lado_mm": 18, "fonte": "Cômoda Ref. 210, pág. 2"}, "corredica-plastica-fina": {"tipo": "corredica", "nome": "Corrediça plástica fina", "fina": true, "fonte": "Cômoda Ref. 210, pág. 2"}, "parafuso-chata-3.5x12": {"tipo": "parafuso", "nome": "Parafuso 3,5 × 12 cabeça chata", "cabeca": "chata", "diam_mm": 3.5, "comp_mm": 12, "fonte": "Cômoda Ref. 210, pág. 2"}, "parafuso-flangeada-3.5x20": {"tipo": "parafuso", "nome": "Parafuso 3,5 × 20 cabeça flangeada", "cabeca": "flangeada", "diam_mm": 3.5, "comp_mm": 20, "fonte": "Cômoda Ref. 210, pág. 2"}, "prego-10x10": {"tipo": "prego", "nome": "Prego 10 × 10", "anelado": false, "medida": "10 × 10", "obs": "O manual não diz o comprimento em mm; o 3D usa 20 mm.", "fonte": "Cômoda Ref. 210, pág. 2"}, "parafuso-chata-3.5x40": {"tipo": "parafuso", "nome": "Parafuso 3,5 × 40 cabeça chata", "cabeca": "chata", "diam_mm": 3.5, "comp_mm": 40, "fonte": "Cômoda Ref. 210, pág. 2"}}; const PROD = {"ref": "210", "nome": "Cômoda", "pdf": "Manual Comoda 210 2025.pdf", "tempo_fabricante_min": 60, "espaco": "2,00 × 2,00 m", "ferramentas": ["Chave Phillips", "Martelo de borracha", "Martelo"], "limites": {"tampo_kg": 25, "gaveta_kg": 5}, "medidas_obs": "O PDF não traz as medidas das peças. O 3D usa medidas estimadas pelo desenho, só para mostrar a montagem.", "pecas": {"1": {"nome": "Lateral esquerda", "qtd": 1, "medida": null}, "2": {"nome": "Lateral direita", "qtd": 1, "medida": null}, "3": {"nome": "Tampo superior", "qtd": 1, "medida": null}, "4": {"nome": "Lateral da gaveta", "qtd": 20, "medida": null}, "5": {"nome": "Traseiro da gaveta", "qtd": 10, "medida": null}, "6": {"nome": "Frente da gaveta", "qtd": 10, "medida": null}, "7": {"nome": "Fundo da gaveta", "qtd": 10, "medida": null}, "8": {"nome": "Rodapé", "qtd": 2, "medida": null}, "9": {"nome": "Costa", "qtd": 3, "medida": null}, "10": {"nome": "Divisória", "qtd": 1, "medida": null}, "11": {"nome": "Tampo inferior", "qtd": 1, "medida": null}, "12": {"nome": "Travessa", "qtd": 1, "medida": null}}, "ferragens": {"A": {"lib": "parafuso-chata-3.5x40", "qtd": 10}, "B": {"lib": "parafuso-flangeada-3.5x25", "qtd": 20}, "C": {"lib": "cantoneira-18x18", "qtd": 23}, "D": {"lib": "cavilha-6x30", "qtd": 46}, "E": {"lib": "prego-anelado-10x10", "qtd": 160}, "F": {"lib": "prego-10x10", "qtd": 64}, "H": {"lib": "sapata-l-40", "qtd": 4}, "J": {"lib": "cola-bisnaga", "qtd": 2}, "M": {"lib": "puxador-96", "qtd": 10}, "P": {"lib": "corredica-plastica", "qtd": 16}, "Q": {"lib": "rolete", "qtd": 4}, "R": {"lib": "parafuso-flangeada-3.5x20", "qtd": 4}, "S": {"lib": "parafuso-chata-3.5x12", "qtd": 46}, "T": {"lib": "porca-plastica", "qtd": 2}, "U": {"lib": "corredica-plastica-fina", "qtd": 1}, "V": {"lib": "sapata-u-15", "qtd": 2}}};/*</DADOS>*/
+
+const P = {}, QTY = {}, DIM = {}, LIBOF = {};
+for (const [c, p] of Object.entries(PROD.pecas)) { P[c] = p.nome; QTY[c] = p.qtd; DIM[c] = p.medida; }
+for (const [c, f] of Object.entries(PROD.ferragens)) { P[c] = LIB[f.lib].nome; QTY[c] = f.qtd; LIBOF[c] = f.lib; }
+P.G = "Gaveta montada"; QTY.G = 10;
+const SHORT = { A: "Parafuso A", B: "Parafuso B", C: "Cantoneira C", D: "Cavilha D", E: "Prego E", F: "Prego F", H: "Sapata H", J: "Cola J",
+  M: "Puxador M", P: "Corrediça P", Q: "Rolete Q", R: "Parafuso R", S: "Parafuso S", T: "Porca T", U: "Corrediça U", V: "Sapata V", G: "Gaveta" };
+const isPart = (c) => /^\d/.test(c);
+
+// refs: [codigo, quantidade nesta etapa, observacao curta]
+const STEPS = [
+  { t: "Visão geral", src: "Manual pág. 1", refsTitle: "Tudo o que vem na caixa",
+    x: "A cômoda é montada em 3 partes: primeiro as 10 gavetas, depois o corpo, e por fim as gavetas no corpo. Tempo estimado pelo fabricante: 60 minutos, num espaço de 2,00 × 2,00 m.",
+    all: true, cam: [0.55, 0.22, 2.9, 0.42] },
+  { t: "Confira as peças", part: "Antes de começar", src: "Manual pág. 2 (ferragens) e pág. 3 (peças)", refsTitle: "Lista completa",
+    x: "Separe e conte tudo antes de montar. Na mesa, cada peça aparece com o código do manual; as ferragens estão ampliadas para dar para ver. Toque em qualquer item para ver em que etapa ele entra.",
+    warn: "Compare os furos de cada peça com o desenho do manual antes de encaixar.",
+    all: true, cam: [0, 1.12, 5.3, 0, 0.25] },
+  { t: "Laterais na frente", part: "Parte 1 · Gavetas", src: "Manual pág. 4 · Montagem gaveta, 1º passo", tool: "Martelo de borracha",
+    x: "Deite a frente da gaveta (6) com a face para baixo. Pingue cola (J) em cada um dos 4 furos, coloque as cavilhas (D), 2 em cada ponta, e encaixe as duas laterais (4).",
+    warn: "Cola em todos os furos de cavilha, sempre antes de pôr a cavilha. Sem cola, a gaveta abre com o uso.",
+    refs: [["6", 1], ["J", 1], ["D", 4], ["4", 2]], per: true, cam: [0.55, 0.75, 0.8, 0.05, 1.0, 1.55], cam2: [0.7, 0.6, 1.1, 0.12, 0.95, 1.55], camAt: 0.5, dur: 9 },
+  { t: "Cantoneiras", part: "Parte 1 · Gavetas", src: "Manual pág. 4 · Montagem gaveta, 2º passo", tool: "Chave Phillips",
+    x: "Fixe 2 cantoneiras (C) na parte interna da gaveta, uma em cada canto entre a lateral e a frente, com 2 parafusos S em cada.",
+    refs: [["C", 2], ["S", 4]], per: true, cam: [0.3, 0.72, 0.8, 0.05, 1.02, 1.55], dur: 7 },
+  { t: "Traseiro", part: "Parte 1 · Gavetas", src: "Manual pág. 4 · Montagem gaveta, 3º passo", tool: "Martelo",
+    x: "Encaixe o traseiro (5) entre as laterais e pregue com pregos anelados E, 2 de cada lado, por fora das laterais.",
+    refs: [["5", 1], ["E", 4]], per: true, cam: [-0.5, 0.6, 1.2, 0.22, 0.95, 1.55], dur: 6 },
+  { t: "Fundo", part: "Parte 1 · Gavetas", src: "Manual pág. 4 · Montagem gaveta, 4º passo", tool: "Martelo",
+    x: "Vire a gaveta de boca para baixo. Deslize o fundo (7) na ranhura da frente e pregue com 12 pregos anelados E no traseiro e nas laterais.",
+    warn: "O lado do fundo sem os cantos cortados em 45° é o que entra na ranhura.",
+    refs: [["7", 1], ["E", 12]], per: true, cam: [0.45, 0.85, 1.0, 0.12, 0.95, 1.55], dur: 9 },
+  { t: "Puxador e as 10 gavetas", part: "Parte 1 · Gavetas", src: "Manual pág. 4 · Montagem gaveta, 5º passo", tool: "Chave Phillips",
+    x: "Desvire a gaveta. Fixe o puxador (M) na frente com 2 parafusos B, apertados por dentro. Repita as etapas 2 a 6 até ter as 10 gavetas prontas.",
+    refs: [["M", 1], ["B", 2], ["G", 10]], per: true, cam: [0.15, 0.45, 2.4, 0.18, 0.7, 1.85], dur: 9 },
+  { t: "Base do corpo", part: "Parte 2 · Corpo", src: "Manual pág. 4 · Passo 1", tool: "Chave Phillips",
+    x: "Monte a base com as laterais (1, 2), os dois rodapés (8), o tampo inferior (11), a divisória (10) e a travessa (12), usando os 10 parafusos A. As 2 porcas plásticas (T) entram no tampo inferior, onde vão os parafusos da lateral direita. Os 2 parafusos A de baixo, que prendem a divisória, entram com a cômoda deitada de costas.",
+    refs: [["1", 1], ["2", 1], ["8", 2], ["11", 1], ["10", 1], ["12", 1], ["A", 10], ["T", 2]], cam: [0.6, 0.32, 3.0, 0.4], cam2: [0.3, 0.15, 1.7, 0.22, -0.2], camAt: 0.79, cam3: [0.6, 0.32, 3.0, 0.4], cam3At: 0.95, dur: 12 },
+  { t: "Tampo superior", part: "Parte 2 · Corpo", src: "Manual pág. 3 · Passo 2", tool: "Martelo de borracha e chave Phillips",
+    x: "Pingue cola (J) nos 6 furos do topo das laterais e da divisória, 2 em cada, e coloque as cavilhas (D). Assente o tampo superior (3) e trave com 3 cantoneiras (C), 2 parafusos S em cada. Elas ficam embaixo do tampo, no fundo de cada vão: como as costas ainda não estão no lugar, dá para parafusar por trás.",
+    warn: "Cola em todos os furos de cavilha, sempre antes de pôr a cavilha. O manual diz que a cola é indispensável.",
+    refs: [["J", 1], ["D", 6], ["3", 1], ["C", 3], ["S", 6]], cam: [0.45, 0.62, 1.7, 0.82], cam2: [Math.PI - 0.3, 0.1, 1.6, 0.7, -0.2], camAt: 0.56, cam3: [0.5, 0.6, 2.8, 0.58], cam3At: 0.995, dur: 9 },
+  { t: "Corrediças e sapatas", part: "Parte 2 · Corpo", src: "Manual pág. 3 · Passo 2", tool: "Martelo",
+    x: "Encaixe as 16 corrediças plásticas (P) nos furos das laterais e da divisória, e a corrediça fina (U) na lateral esquerda, embaixo. Deite a cômoda de costas para pregar as 4 sapatas L (H) nos cantos e as 2 sapatas U (V) no meio, com pregos F. Depois volte a cômoda de pé.",
+    refs: [["P", 16], ["U", 1], ["H", 4], ["V", 2], ["F", 10]], cam: [0.42, 0.22, 2.6, 0.42], cam2: [0.3, 0.15, 1.7, 0.22, -0.2], camAt: 0.48, cam3: [0.42, 0.22, 2.6, 0.42], cam3At: 0.93, dur: 12 },
+  { t: "Costas", part: "Parte 2 · Corpo", src: "Manual pág. 2 · Passo 3 · posição dos pregos F: sugestão", tool: "Martelo",
+    x: "Vire a cômoda de costas. Pregue as 3 costas (9), uma acima da outra, com 54 pregos F nas laterais, na divisória e nas bordas.",
+    warn: "Confira o esquadro antes de pregar as costas. Se o corpo ficar torto, as gavetas não correm.",
+    refs: [["9", 3], ["F", 54]], cam: [Math.PI - 0.5, 0.22, 2.5, 0.45], dur: 10 },
+  { t: "Gavetas no corpo", part: "Parte 3 · Gavetas no corpo", src: "Manual pág. 1 · Passo 4", tool: "Chave Phillips",
+    x: "Coloque os 4 roletes (Q) com os parafusos R, na frente do vão de cima. Depois encaixe as 10 gavetas nas corrediças.",
+    warn: "Peso máximo: 25 kg sobre o tampo e 5 kg por gaveta.",
+    refs: [["Q", 4], ["R", 4], ["G", 10]], cam: [0.42, 0.24, 2.7, 0.45], dur: 9 },
+];
+const LAST = STEPS.length - 1;
+const ALL_PARTS = Object.keys(PROD.pecas), ALL_HW = Object.keys(PROD.ferragens);
+const STEPS_OF = {};
+STEPS.forEach((s, i) => (s.refs || []).forEach(([c]) => { if (i > 1) (STEPS_OF[c] ??= []).push(i); }));
+// pecas sem ferragem propria entram nas etapas pelos rotulos; completa as que so aparecem no 3D
+Object.assign(STEPS_OF, { "1": [7], "2": [7], "3": [8], "4": [2], "5": [4], "6": [2], "7": [5], "8": [7], "9": [10], "10": [7], "11": [7], "12": [7] });
+
+// ---------- cena ----------
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const SALA_BG = new THREE.Color("#e9dccb"), DRAW_BG = new THREE.Color("#ffffff");
+scene.background = SALA_BG;
+scene.fog = new THREE.Fog(SALA_BG, 8, 16);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.02, 60);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 0.3; controls.maxDistance = 10; controls.maxPolarAngle = Math.PI * 0.53;
+
+scene.add(new THREE.HemisphereLight("#fff4e6", "#8a6a4a", 0.95));
+const sun = new THREE.DirectionalLight("#ffe7c7", 2.1);
+sun.position.set(2.2, 4.2, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+Object.assign(sun.shadow.camera, { left: -3, right: 3.5, top: 3, bottom: -2, near: 0.5, far: 12 });
+scene.add(sun);
+const fill = new THREE.DirectionalLight("#cfe0ff", 0.4); fill.position.set(-3, 2, 1); scene.add(fill);
+const rim = new THREE.DirectionalLight("#fff1dd", 1.1); rim.position.set(-1.5, 2.5, -4); scene.add(rim); // ilumina as costas quando a camera vai para tras
+
+function woodTex(base, dark, n = 140) {
+  const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < n; i++) {
+    g.strokeStyle = dark; g.globalAlpha = 0.04 + Math.random() * 0.08; g.lineWidth = 1 + Math.random() * 3;
+    const y = Math.random() * 512; g.beginPath();
+    for (let x = 0; x <= 512; x += 16) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 6);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+// sala: piso e parede (sem tapete: a borda dele parecia uma peca embaixo da gaveta)
+const room = new THREE.Group(); scene.add(room);
+const floorTex = woodTex("#a77c55", "#4e341f", 260); floorTex.repeat.set(4, 4);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.75 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; room.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 6), new THREE.MeshStandardMaterial({ color: "#efe3d2", roughness: 0.95 }));
+wall.position.set(0, 3, -1.6); wall.receiveShadow = true; room.add(wall);
+const drawGrid = new THREE.GridHelper(8, 40, "#c8c8c8", "#e6e6e6"); drawGrid.visible = false; scene.add(drawGrid);
+
+// materiais
+const mdf = new THREE.MeshStandardMaterial({ map: woodTex("#d4b48a", "#86633c", 160), roughness: 0.6 });
+const mdfFront = new THREE.MeshStandardMaterial({ map: woodTex("#cba77a", "#7a5733", 160), roughness: 0.55 });
+const back = new THREE.MeshStandardMaterial({ color: "#ece3d4", roughness: 0.9 });
+const dowel = new THREE.MeshStandardMaterial({ color: "#e3c89a", roughness: 0.8 });
+const zinc = new THREE.MeshStandardMaterial({ color: "#c9cdd2", metalness: 0.85, roughness: 0.3 });
+const steel = new THREE.MeshStandardMaterial({ color: "#9aa0a6", metalness: 0.85, roughness: 0.35 });
+const plastic = new THREE.MeshStandardMaterial({ color: "#f2f0ea", roughness: 0.55 });
+const plasticGray = new THREE.MeshStandardMaterial({ color: "#8a8d91", roughness: 0.6 });
+const plasticBlack = new THREE.MeshStandardMaterial({ color: "#2b2b2b", roughness: 0.6 });
+const glueM = new THREE.MeshStandardMaterial({ color: "#f7f4ee", roughness: 0.4 });
+const glueCap = new THREE.MeshStandardMaterial({ color: "#d9542b", roughness: 0.5 });
+const handleM = new THREE.MeshStandardMaterial({ color: "#b9bcc0", metalness: 0.9, roughness: 0.22 });
+const trayM = new THREE.MeshStandardMaterial({ color: "#f6f1e8", roughness: 0.9 });
+const drawWhite = new THREE.MeshBasicMaterial({ color: "#ffffff", polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const drawHw = new THREE.MeshBasicMaterial({ color: "#1d1d1d" });
+const edgeM = new THREE.LineBasicMaterial({ color: "#1d1d1d" });
+
+const meshes = []; // { mesh, sala, draw }
+function reg(mesh, mat, isHw = false) {
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  meshes.push({ mesh, sala: mat, draw: isHw ? drawHw : drawWhite });
+  if (!isHw) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), edgeM); e.visible = false; e.userData.edge = true; mesh.add(e); }
+  return mesh;
+}
+const GC = new Map();
+const geo = (k, f) => { if (!GC.has(k)) GC.set(k, f()); return GC.get(k); };
+const box = (w, h, d) => geo(`b${w}|${h}|${d}`, () => new THREE.BoxGeometry(w, h, d));
+const cyl = (rt, rb, h, s = 12) => geo(`c${rt}|${rb}|${h}|${s}`, () => new THREE.CylinderGeometry(rt, rb, h, s));
+function panel(w, h, d, mat) { return reg(new THREE.Mesh(box(w, h, d), mat), mat); }
+function hwMesh(g, mat, isHw = true) { return reg(new THREE.Mesh(g, mat), mat, isHw); }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function at(m, x, y, z) { m.position.set(x, y, z); return m; }
+function code(obj, c) { obj.traverse((m) => { m.userData.code = c; }); return obj; }
+
+// ---------- ferragens: um desenho por tipo da biblioteca, em tamanho real ----------
+// Convencao: parafusos e pregos tem a cabeca na origem e o corpo descendo em -Y.
+const HW = {
+  parafuso(L) {
+    const len = L.comp_mm / 1000, r = L.diam_mm / 2000, g = new THREE.Group();
+    const sh = hwMesh(cyl(r, r * 0.45, len, 10), zinc); sh.position.y = -len / 2;
+    g.add(sh);
+    if (L.cabeca === "chata") { const h = hwMesh(cyl(r * 2, r, r * 1.6, 16), zinc); h.position.y = -r * 0.8; g.add(h); }
+    else { const h = hwMesh(cyl(r * 2.3, r * 2.3, r * 0.7, 16), zinc); h.position.y = -r * 0.35; g.add(h); }
+    const x1 = hwMesh(box(r * 2.6, r * 0.35, r * 0.5), drawHw); x1.position.y = 0.0002;
+    const x2 = hwMesh(box(r * 0.5, r * 0.35, r * 2.6), drawHw); x2.position.y = 0.0002;
+    g.add(x1, x2); return g;
+  },
+  prego(L) {
+    const len = 0.02, g = new THREE.Group();
+    const sh = hwMesh(cyl(0.0008, 0.0006, len, 8), steel); sh.position.y = -len / 2;
+    const hd = hwMesh(cyl(0.0022, 0.0022, 0.0007, 12), steel); hd.position.y = -0.00035;
+    g.add(sh, hd);
+    if (L.anelado) for (let i = 0; i < 5; i++) { const a = hwMesh(cyl(0.0011, 0.0011, 0.0006, 8), steel); a.position.y = -0.006 - i * 0.0022; g.add(a); }
+    return g;
+  },
+  cavilha(L) {
+    const g = new THREE.Group(), r = L.diam_mm / 2000, len = L.comp_mm / 1000;
+    g.add(hwMesh(cyl(r, r, len, 12), dowel));
+    for (const y of [-0.009, -0.003, 0.003, 0.009]) { const s = hwMesh(cyl(r * 1.04, r * 1.04, 0.0012, 12), plasticGray); s.position.y = y * (len / 0.03); g.add(s); }
+    return g;
+  },
+  cantoneira() { return cantoneira(V(1, 0, 0), V(0, -1, 0)); },
+  sapata_l(L) {
+    const g = new THREE.Group(), l = L.comp_mm / 1000;
+    const a = hwMesh(box(l, 0.003, 0.022), plasticBlack); a.position.set(0, 0.0015, 0);
+    const b = hwMesh(box(0.003, 0.022, 0.022), plasticBlack); b.position.set(l / 2, 0.011, 0);
+    g.add(a, b); return g;
+  },
+  sapata_u(L) {
+    const g = new THREE.Group(), w = L.larg_mm / 1000;
+    const a = hwMesh(box(w + 0.006, 0.003, 0.03), plasticBlack); a.position.y = 0.0015;
+    const b = hwMesh(box(0.003, 0.012, 0.03), plasticBlack); b.position.set(-w / 2 - 0.0015, 0.006, 0);
+    const c = hwMesh(box(0.003, 0.012, 0.03), plasticBlack); c.position.set(w / 2 + 0.0015, 0.006, 0);
+    g.add(a, b, c); return g;
+  },
+  cola() {
+    const g = new THREE.Group();
+    const b = hwMesh(cyl(0.013, 0.013, 0.055, 18), glueM); b.position.y = 0.0275;
+    const t = hwMesh(cyl(0.0025, 0.009, 0.022, 14), glueCap); t.position.y = 0.066;
+    const band = hwMesh(cyl(0.0132, 0.0132, 0.016, 18), glueCap); band.position.y = 0.028;
+    g.add(b, t, band); return g;
+  },
+  puxador(L) {
+    // origem na face onde ele e parafusado; a alca sai em +Z
+    const g = new THREE.Group(), e = L.entre_furos_mm / 1000;
+    const bar = hwMesh(box(e + 0.024, 0.01, 0.008), handleM); bar.position.z = 0.026;
+    const a = hwMesh(box(0.009, 0.009, 0.024), handleM); a.position.set(-e / 2, 0, 0.012);
+    const b = hwMesh(box(0.009, 0.009, 0.024), handleM); b.position.set(e / 2, 0, 0.012);
+    g.add(bar, a, b); return g;
+  },
+  corredica(L) {
+    // trilho ao longo de Z, encostado na face (origem no meio)
+    const g = new THREE.Group(), w = L.fina ? 0.006 : 0.01, h = L.fina ? 0.01 : 0.016, len = 0.32;
+    g.add(hwMesh(box(w, h, len), plastic));
+    for (let i = 0; i < 5; i++) { const s = hwMesh(box(w * 1.05, h * 0.35, 0.02), plasticGray); s.position.z = -0.12 + i * 0.06; g.add(s); }
+    return g;
+  },
+  rolete() { const g = new THREE.Group(); const m = hwMesh(cyl(0.006, 0.006, 0.012, 16), plastic); m.position.y = -0.006; g.add(m); return g; },
+  porca() {
+    const g = new THREE.Group(); g.add(hwMesh(cyl(0.0075, 0.0075, 0.012, 16), plasticGray));
+    const s = hwMesh(box(0.016, 0.0015, 0.003), drawHw); s.position.y = 0.006; g.add(s); return g;
+  },
+};
+function hw(c) { const L = LIB[LIBOF[c]]; return code(HW[L.tipo](L), c); }
+
+// cantoneira de canto: placa A encosta na face de normal nA, placa B na face de normal nB; origem na quina.
+const CT = 0.0015, CS = 0.018;
+function cantoneira(nA, nB) {
+  const g = new THREE.Group();
+  const third = V(1, 1, 1).sub(V(Math.abs(nA.x), Math.abs(nA.y), Math.abs(nA.z))).sub(V(Math.abs(nB.x), Math.abs(nB.y), Math.abs(nB.z)));
+  const plate = (n, m) => {
+    const size = V(Math.abs(n.x), Math.abs(n.y), Math.abs(n.z)).multiplyScalar(CT)
+      .add(V(Math.abs(m.x), Math.abs(m.y), Math.abs(m.z)).multiplyScalar(CS)).add(third.clone().multiplyScalar(CS));
+    const p = hwMesh(box(+size.x.toFixed(4), +size.y.toFixed(4), +size.z.toFixed(4)), zinc);
+    p.position.copy(n.clone().multiplyScalar(CT / 2)).addScaledVector(m, CS / 2);
+    return p;
+  };
+  g.add(plate(nA, nB), plate(nB, nA));
+  return g;
+}
+
+// ---------- itens animados ----------
+const furniture = new THREE.Group(); scene.add(furniture);
+// corpo da comoda num grupo proprio: na etapa das sapatas ele deita de costas para mostrar o fundo
+const bodyG = new THREE.Group(); furniture.add(bodyG);
+const board = new THREE.Group(); scene.add(board);
+const items = [];
+// o primeiro de cada tipo de ferragem entra devagar; os outros, em sequencia rapida
+function rh(i, n, a, b) {
+  if (n === 1) return [a, b - a];
+  const first = (b - a) * 0.4, rest = (b - a - first) / (n - 1);
+  return i === 0 ? [a, first] : [a + first + (i - 1) * rest, rest];
+}
+function add(obj, step, o = {}) {
+  (o.parent || bodyG).add(obj);
+  const it = Object.assign({ obj, off: V(0, 0.35, 0), delay: 0, dur: 0.3, spin: 0, base: obj.position.clone(), baseRot: obj.rotation.clone(), baseQ: obj.quaternion.clone() }, o);
+  it.step = step;
+  const c = o.code || o.hw;
+  if (c) obj.traverse((m) => { if (!m.userData.code) m.userData.code = c; m.userData.root = obj; });
+  items.push(it); return it;
+}
+// parafuso ou prego apontando: a cabeca olha para 'dir' (vetor unitario)
+function aim(obj, dir) { obj.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().normalize()); return obj; }
+
+// ---------- cola: uma gota em cada furo de cavilha, deixada pela bisnaga ----------
+// furos: pontos na face; n: normal da face (para fora). A bisnaga visita os furos em ordem entre a e b.
+function glueRun(step, furos, n, a, b, extra = {}) {
+  const k = furos.length, span = (b - a) / k;
+  furos.forEach((f, i) => {
+    const drop = hwMesh(geo("gota", () => new THREE.SphereGeometry(0.0075, 14, 10)), glueM);
+    drop.scale.set(1 - 0.6 * Math.abs(n.x), 1 - 0.6 * Math.abs(n.y), 1 - 0.6 * Math.abs(n.z));
+    at(drop, f.x + n.x * 0.001, f.y + n.y * 0.001, f.z + n.z * 0.001);
+    add(drop, step, { ...extra, hw: "J", grow: true, off: V(0, 0, 0), delay: a + span * (i + 0.55), dur: span * 0.35 });
+  });
+  // a bisnaga fica de bico para baixo sobre cada furo, sobe um pouco e vai para o proximo
+  const bottle = hw("J"), TIP = 0.077;
+  const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), n.clone().negate());
+  add(bottle, step, { ...extra, hw: "J", noCount: true, onlyStep: step, delay: a, dur: b - a + 0.04, path: (it, t) => {
+    const u = Math.min(t * k, k - 0.001), i = Math.floor(u), f = u - i;
+    const p0 = furos[i], p1 = furos[Math.min(i + 1, k - 1)];
+    const move = f > 0.7 ? (f - 0.7) / 0.3 : 0, tip = p0.clone().lerp(p1, move * move * (3 - 2 * move));
+    const lift = 0.006 + 0.03 * Math.sin(Math.PI * move) + (t < 0.08 ? (0.08 - t) * 1.5 : 0);
+    it.obj.quaternion.copy(q);
+    it.obj.position.copy(tip).addScaledVector(n, TIP + lift);
+  } });
+}
+
+// ---------- medidas (estimadas pelo desenho: o PDF nao traz medidas) ----------
+const T = 0.015, W = 1.1, D = 0.4, HL = 0.885, RH = 0.06, Y0 = RH + T, ROWH = (HL - Y0) / 5;
+const colW = (W - 3 * T) / 2, COLX = [-(T / 2 + colW / 2), T / 2 + colW / 2];
+const FW = 0.52, FH = 0.152, BW = 0.47, HB = 0.12, DD = 0.34;
+const BX = 1.55, BZ = 0.95; // bancada onde a gaveta e montada
+
+// ---------- parte 1: a gaveta, montada na bancada ----------
+// Sistema local da gaveta: origem no meio do fundo, +Z para a frente, +Y para cima (gaveta em pe).
+const bench = new THREE.Group(); bench.position.set(BX, 0, BZ); furniture.add(bench);
+const B = { parent: bench, until: 11 };
+const LX = BW / 2 - T / 2, FZ = DD / 2 + T / 2;
+add(at(panel(FW, FH, T, mdfFront), 0, FH / 2, FZ), 2, { ...B, code: "6", pl: "6 · Frente", plPos: V(0.18, 0.05, T / 2), off: V(0, 0, 0.0001), grow: true, dur: 0.12 });
+// cavilhas D com cola, 2 por ponta, cravadas na face de tras da frente
+const dowels = [];
+[-1, 1].forEach((sd) => [0.045, 0.1].forEach((y) => dowels.push([sd * LX, y])));
+glueRun(2, dowels.map(([x, y]) => V(x, y, DD / 2)), V(0, 0, -1), 0.13, 0.46, B);
+dowels.forEach(([x, y], i) => {
+  const d = aim(hw("D"), V(0, 0, 1)); at(d, x, y, DD / 2 - 0.004);
+  const [dl, du] = rh(i, 4, 0.5, 0.66);
+  add(d, 2, { ...B, hw: "D", off: V(0, 0, -0.09), delay: dl, dur: du });
+});
+[-1, 1].forEach((sd, i) => add(at(panel(T, HB, DD, mdf), sd * LX, 0.01 + HB / 2, 0), 2, { ...B, code: "4", pl: i ? "4 · Lateral ×2" : null, plPos: V(0, 0.05, -0.1), off: V(0, 0, -0.32), delay: 0.7 + i * 0.12, dur: 0.17 }));
+
+// cantoneiras C nos cantos internos (lateral x frente) + 2 parafusos S cada
+[-1, 1].forEach((sd, i) => {
+  const nA = V(-sd, 0, 0), nB = V(0, 0, -1), o = V(sd * (BW / 2 - T), 0.07, DD / 2);
+  add(at(code(cantoneira(nA, nB), "C"), o.x, o.y, o.z), 3, { ...B, code: "C", grow: true, delay: 0.05 + i * 0.45, dur: 0.12 });
+  [[nA, nB], [nB, nA]].forEach(([n, m], j) => {
+    const p = o.clone().addScaledVector(n, CT).addScaledVector(m, CS * 0.55);
+    const s = aim(at(hw("S"), p.x, p.y, p.z), n);
+    const k = i * 2 + j, [dl, du] = rh(k, 4, 0.18, 0.95);
+    add(s, 3, { ...B, hw: "S", off: n.clone().multiplyScalar(0.06), delay: dl, dur: du, spin: 6 });
+  });
+});
+
+// traseiro 5 + 4 pregos E por fora das laterais
+add(at(panel(BW - 2 * T, HB - 0.015, T, mdf), 0, 0.025 + (HB - 0.015) / 2, -DD / 2 + T / 2), 4, { ...B, code: "5", pl: "5 · Traseiro", plPos: V(0.1, 0.04, -T / 2), off: V(0, 0, -0.3), dur: 0.22 });
+[[-1, 0.05], [-1, 0.105], [1, 0.05], [1, 0.105]].forEach(([sd, y], i) => {
+  const n = aim(at(hw("E"), sd * BW / 2, y, -DD / 2 + T / 2), V(sd, 0, 0));
+  const [dl, du] = rh(i, 4, 0.32, 0.95);
+  add(n, 4, { ...B, hw: "E", nail: true, off: V(sd * 0.05, 0, 0), delay: dl, dur: du });
+});
+
+// fundo 7 na ranhura + 12 pregos E (gaveta de boca para baixo)
+add(at(panel(BW - 2 * T + 0.012, 0.003, DD - 0.004, back), 0, 0.017, 0), 5, { ...B, code: "7", pl: "7 · Fundo", plPos: V(-0.12, -0.002, -0.05), off: V(0, 0, -0.42), delay: 0.16, dur: 0.24 });
+const fNails = [];
+[-0.18, -0.06, 0.06, 0.18].forEach((x) => fNails.push([x, -DD / 2 + T / 2]));
+[-1, 1].forEach((sd) => [-0.1, -0.01, 0.07, 0.14].forEach((z) => fNails.push([sd * LX, z])));
+fNails.forEach(([x, z], i) => {
+  const n = aim(at(hw("E"), x, 0.0155, z), V(0, -1, 0));
+  const [dl, du] = rh(i, 12, 0.45, 0.97);
+  add(n, 5, { ...B, hw: "E", nail: true, off: V(0, -0.05, 0), delay: dl, dur: du });
+});
+
+// puxador M + 2 parafusos B por dentro da frente
+add(at(hw("M"), 0, FH / 2 + 0.01, DD / 2 + T), 6, { ...B, code: "M", off: V(0, 0, 0.25), delay: 0.12, dur: 0.16 });
+[-1, 1].forEach((sd, i) => {
+  const s = aim(at(hw("B"), sd * 0.048, FH / 2 + 0.01, DD / 2), V(0, 0, -1));
+  add(s, 6, { ...B, hw: "B", off: V(0, 0, -0.08), delay: 0.3 + i * 0.14, dur: i ? 0.1 : 0.14, spin: 6 });
+});
+
+// gaveta pronta, sem animacao interna: usada nas outras 9 e nas 10 do corpo
+function makeDrawer() {
+  const g = new THREE.Group();
+  g.add(code(at(panel(FW, FH, T, mdfFront), 0, FH / 2, FZ), "6"));
+  [-1, 1].forEach((sd) => g.add(code(at(panel(T, HB, DD, mdf), sd * LX, 0.01 + HB / 2, 0), "4")));
+  g.add(code(at(panel(BW - 2 * T, HB - 0.015, T, mdf), 0, 0.025 + (HB - 0.015) / 2, -DD / 2 + T / 2), "5"));
+  g.add(code(at(panel(BW - 2 * T + 0.012, 0.003, DD - 0.004, back), 0, 0.017, 0), "7"));
+  g.add(at(hw("M"), 0, FH / 2 + 0.01, DD / 2 + T));
+  return g;
+}
+// as outras 9 gavetas aparecem prontas ao lado da bancada
+const STACK = [];
+[[BX + 0.6, BZ], [BX + 0.6, BZ - 0.45], [BX, BZ - 0.45]].forEach(([x, z]) => [0, 1, 2].forEach((k) => STACK.push([x, k * (FH + 0.004), z])));
+STACK.forEach(([x, y, z], i) => {
+  const g = at(makeDrawer(), x, y, z);
+  add(g, 6, { parent: furniture, code: "G", off: V(0, 0.25, 0), delay: 0.62 + i * 0.038, dur: 0.06, until: 11 });
+});
+
+// ---------- parte 2: o corpo ----------
+const ZR8f = D / 2 - 0.02 - T / 2, ZR8b = -D / 2 + 0.003 + T / 2;
+add(at(panel(T, HL, D, mdf), -W / 2 + T / 2, HL / 2, 0), 7, { code: "1", pl: "1 · Lateral esquerda", plPos: V(0, 0.2, 0.15), off: V(-0.35, 0, 0), dur: 0.12 });
+add(at(panel(W - 2 * T, RH, T, mdf), 0, RH / 2, ZR8f), 7, { code: "8", pl: "8 · Rodapé ×2", plPos: V(-0.3, 0, T / 2), off: V(0, 0, 0.35), delay: 0.1, dur: 0.1 });
+add(at(panel(W - 2 * T, RH, T, mdf), 0, RH / 2, ZR8b), 7, { code: "8", off: V(0, 0, -0.35), delay: 0.16, dur: 0.1 });
+add(at(panel(W - 2 * T, T, D - 0.003, mdf), 0, RH + T / 2, -0.0015), 7, { code: "11", pl: "11 · Tampo inferior", plPos: V(0.3, T / 2, 0.1), off: V(0, 0.4, 0), delay: 0.22, dur: 0.12 });
+add(at(panel(T, HL - Y0, D - 0.003, mdf), 0, Y0 + (HL - Y0) / 2, -0.0015), 7, { code: "10", pl: "10 · Divisória", plPos: V(0, 0.25, 0.15), off: V(0, 0.5, 0), delay: 0.3, dur: 0.12 });
+add(at(panel(colW, 0.07, T, mdf), COLX[0], HL - 0.035, ZR8b), 7, { code: "12", pl: "12 · Travessa", plPos: V(-0.15, 0.03, T / 2), off: V(0, 0.4, 0), delay: 0.38, dur: 0.1 });
+add(at(panel(T, HL, D, mdf), W / 2 - T / 2, HL / 2, 0), 7, { code: "2", pl: "2 · Lateral direita", plPos: V(0, 0.2, 0.15), off: V(0.35, 0, 0), delay: 0.45, dur: 0.12 });
+// porcas T no tampo inferior, onde entram os parafusos A da lateral 2
+[-0.1, 0.1].forEach((z, i) => add(at(hw("T"), W / 2 - T - 0.03, RH + T / 2, z), 7, { hw: "T", grow: true, delay: 0.58 + i * 0.03, dur: 0.04 }));
+// 10 parafusos A
+const As = [
+  [-W / 2, RH / 2, ZR8f, V(-1, 0, 0)], [-W / 2, RH / 2, ZR8b, V(-1, 0, 0)], [-W / 2, HL - 0.035, ZR8b, V(-1, 0, 0)],
+  [W / 2, RH / 2, ZR8f, V(1, 0, 0)], [W / 2, RH / 2, ZR8b, V(1, 0, 0)], [W / 2, RH + T / 2, -0.1, V(1, 0, 0)], [W / 2, RH + T / 2, 0.1, V(1, 0, 0)],
+  [0, RH, -0.1, V(0, -1, 0)], [0, RH, 0.1, V(0, -1, 0)], [T / 2, HL - 0.035, ZR8b, V(1, 0, 0)],
+];
+// os de lado entram com a comoda de pe; os 2 de baixo, com ela deitada de costas (ver bodyPose)
+let aSide = 0, aDown = 0;
+As.forEach(([x, y, z, n]) => {
+  const down = n.y !== 0;
+  const [dl, du] = down ? rh(aDown++, 2, 0.87, 0.95) : rh(aSide++, 8, 0.62, 0.8);
+  add(aim(at(hw("A"), x, y, z), n), 7, { hw: "A", off: n.clone().multiplyScalar(0.12), delay: dl, dur: du, spin: 8 });
+});
+
+// tampo superior: cavilhas D com cola, tampo 3, cantoneiras C + parafusos S
+const topX = [-W / 2 + T / 2, 0, W / 2 - T / 2];
+const tops = []; topX.forEach((x) => [-0.12, 0.12].forEach((z) => tops.push([x, z])));
+glueRun(8, tops.map(([x, z]) => V(x, HL, z)), V(0, 1, 0), 0.02, 0.3);
+tops.forEach(([x, z], i) => { const [dl, du] = rh(i, 6, 0.31, 0.43); add(at(hw("D"), x, HL - 0.004, z), 8, { hw: "D", off: V(0, 0.12, 0), delay: dl, dur: du }); });
+add(at(panel(W + 0.02, T, D + 0.015, mdf), 0, HL + T / 2, 0.0075), 8, { code: "3", pl: "3 · Tampo superior", plPos: V(0.35, T / 2, 0.12), off: V(0, 0.45, 0), delay: 0.45, dur: 0.1 });
+[[-W / 2 + T, V(1, 0, 0)], [T / 2, V(1, 0, 0)], [W / 2 - T, V(-1, 0, 0)]].forEach(([x, nA], i) => {
+  const nB = V(0, -1, 0), o = V(x, HL, -D / 2 + 0.05);
+  add(at(code(cantoneira(nA, nB), "C"), o.x, o.y, o.z), 8, { code: "C", grow: true, delay: 0.6 + i * 0.12, dur: 0.05 });
+  [[nA, nB], [nB, nA]].forEach(([n, m], j) => {
+    const p = o.clone().addScaledVector(n, CT).addScaledVector(m, CS * 0.55);
+    const [dl, du] = rh(i * 2 + j, 6, 0.64, 0.99);
+    add(aim(at(hw("S"), p.x, p.y, p.z), n), 8, { hw: "S", off: n.clone().multiplyScalar(0.06), delay: dl, dur: du, spin: 6 });
+  });
+});
+
+// corredicas P (4 fileiras x 4 faces), corredica fina U, sapatas H e V com pregos F
+const FACES = [[-W / 2 + T, 1], [-T / 2, -1], [T / 2, 1], [W / 2 - T, -1]];
+const rails = [];
+for (let k = 1; k <= 4; k++) FACES.forEach(([x, dir]) => rails.push([x + dir * 0.005, Y0 + k * ROWH + 0.045]));
+rails.forEach(([x, y], i) => { const [dl, du] = rh(i, 16, 0.02, 0.4); add(at(hw("P"), x, y, 0.0), 9, { hw: "P", off: V(0, 0, 0.4), delay: dl, dur: du }); });
+add(at(hw("U"), -W / 2 + T + 0.003, Y0 + 0.045, 0), 9, { hw: "U", off: V(0, 0, 0.4), delay: 0.42, dur: 0.08 });
+const sapH = [[-W / 2 + 0.02, D / 2 - 0.02, 0], [W / 2 - 0.02, D / 2 - 0.02, Math.PI], [-W / 2 + 0.02, -D / 2 + 0.02, 0], [W / 2 - 0.02, -D / 2 + 0.02, Math.PI]];
+let fK = 0;
+const F_FOOT = 10;
+sapH.forEach(([x, z, ry], i) => {
+  const s = at(hw("H"), x, 0.0, z); s.rotation.y = ry;
+  add(s, 9, { hw: "H", off: V(0, -0.12, 0), delay: 0.6 + i * 0.04, dur: 0.05 });
+  [-0.006, 0.006].forEach((dz) => {
+    const [dl, du] = rh(fK++, F_FOOT, 0.68, 0.9);
+    add(aim(at(hw("F"), x, 0.003, z + dz), V(0, -1, 0)), 9, { hw: "F", nail: true, off: V(0, -0.05, 0), delay: dl, dur: du });
+  });
+});
+[ZR8f, ZR8b].forEach((z, i) => {
+  add(at(hw("V"), 0.12, 0.0, z), 9, { hw: "V", off: V(0, -0.12, 0), delay: 0.76 + i * 0.04, dur: 0.05 });
+  const [dl, du] = rh(fK++, F_FOOT, 0.68, 0.9);
+  add(aim(at(hw("F"), 0.12, 0.003, z), V(0, -1, 0)), 9, { hw: "F", nail: true, off: V(0, -0.05, 0), delay: dl, dur: du });
+});
+
+// costas 9 (3 faixas) + 54 pregos F (posicao sugerida: o manual so mostra o padrao)
+const ZB = -D / 2 - 0.0015, BH = HL / 3;
+[0, 1, 2].forEach((k) => add(at(panel(W, BH - 0.002, 0.003, back), 0, k * BH + BH / 2, ZB), 10, { code: "9", pl: k === 1 ? "9 · Costa ×3" : null, plPos: V(0.3, 0, -0.002), off: V(0, 0, -0.5), delay: 0.02 + k * 0.08, dur: 0.1 }));
+const bn = [];
+[-W / 2 + T / 2, 0, W / 2 - T / 2].forEach((x) => { for (let i = 0; i < 12; i++) bn.push([x, 0.035 + i * ((HL - 0.07) / 11)]); });
+[-0.38, -0.2, -0.08, 0.08, 0.2, 0.38].forEach((x) => { bn.push([x, RH / 2]); bn.push([x, HL - 0.008]); });
+[-0.42, -0.28, -0.14].forEach((x) => bn.push([x, HL - 0.035]));
+[0.14, 0.28, 0.42].forEach((x) => bn.push([x, Y0 + 0.004]));
+bn.forEach(([x, y], i) => { const [dl, du] = rh(i, bn.length, 0.32, 0.99); add(aim(at(hw("F"), x, y, ZB - 0.0015), V(0, 0, -1)), 10, { hw: "F", nail: true, off: V(0, 0, -0.06), delay: dl, dur: du }); });
+
+// ---------- parte 3: roletes e gavetas no corpo ----------
+const yTop = Y0 + 4 * ROWH + 0.13;
+FACES.forEach(([x, dir], i) => {
+  const p = V(x, yTop, D / 2 - 0.035), n = V(dir, 0, 0);
+  add(aim(at(hw("Q"), p.x, p.y, p.z), n), 11, { hw: "Q", off: n.clone().multiplyScalar(0.08), delay: 0.03 + i * 0.05, dur: 0.06 });
+  const [dl, du] = rh(i, 4, 0.08, 0.32);
+  add(aim(at(hw("R"), p.x + dir * 0.012, p.y, p.z), n), 11, { hw: "R", off: n.clone().multiplyScalar(0.06), delay: dl, dur: du, spin: 6 });
+});
+const ZDR = D / 2 - T - DD / 2;
+for (let k = 0; k < 5; k++) for (let c = 0; c < 2; c++) {
+  const i = k * 2 + c, [dl, du] = rh(i, 10, 0.36, 0.99);
+  add(at(makeDrawer(), COLX[c], Y0 + k * ROWH + 0.004, ZDR), 11, { code: "G", off: V(0, 0, 0.5), delay: dl, dur: du });
+}
+
+// ---------- ferramentas (ilustrativas) ----------
+function screwdriver() {
+  const g = new THREE.Group();
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.12, 10), zinc); bar.position.y = 0.06;
+  const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.1, 16), new THREE.MeshStandardMaterial({ color: "#e05a1f", roughness: 0.5 })); hd.position.y = 0.17;
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.012, 16), new THREE.MeshStandardMaterial({ color: "#222", roughness: 0.6 })); cap.position.y = 0.226;
+  g.add(bar, hd, cap); g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); return g;
+}
+function hammer() {
+  const g = new THREE.Group();
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.3, 12), new THREE.MeshStandardMaterial({ color: "#c79a5f", roughness: 0.7 })); h.position.y = -0.15;
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.035, 0.035), new THREE.MeshStandardMaterial({ color: "#3a3a3a", metalness: 0.7, roughness: 0.4 }));
+  g.add(h, head); g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); return g;
+}
+const tDriver = screwdriver(), tHammer = hammer(); scene.add(tDriver, tHammer); tDriver.visible = tHammer.visible = false;
+
+// ---------- mesa de conferencia: todas as pecas deitadas + bandeja de ferragens ampliadas ----------
+const PART_DIM = { // largura x profundidade deitada (m) e espessura
+  "3": [W + 0.02, D + 0.015, T], "11": [W - 2 * T, D, T], "9": [W, BH, 0.003], "1": [D, HL, T], "2": [D, HL, T], "10": [D, HL - Y0, T],
+  "8": [W - 2 * T, RH, T], "12": [colW, 0.07, T], "6": [FW, FH, T], "5": [BW - 2 * T, HB - 0.015, T], "4": [DD, HB, T], "7": [BW - 2 * T, DD, 0.003],
+};
+const ROWS = [[["3", "11", "9"], -0.98], [["1", "2", "10"], -0.2], [["8", "12"], 0.44], [["6", "5", "4", "7"], 0.68]];
+ROWS.forEach(([codes, z], r) => {
+  const GAP = 0.16, tot = codes.reduce((s, c) => s + PART_DIM[c][0], 0) + GAP * (codes.length - 1);
+  let x = -tot / 2;
+  codes.forEach((c, j) => {
+    const [w, d, t] = PART_DIM[c], mat = c === "9" || c === "7" ? back : c === "6" ? mdfFront : mdf;
+    const m = at(panel(w, t, d, mat), x + w / 2, t / 2 + 0.003, z + (r === 3 ? d / 2 - 0.08 : 0));
+    add(code(m, c), 1, { parent: board, code: c, layout: `${c} ×${QTY[c]}`, off: V(0, 0.3, 0), delay: (r * 3 + j) * 0.035, dur: 0.12 });
+    x += w + GAP;
+  });
+});
+const tray = at(new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.01, 0.78), trayM), 0, 0.005, 1.32); tray.receiveShadow = true; board.add(tray);
+ALL_HW.forEach((c, i) => {
+  const row = Math.floor(i / 8), col = i % 8, g = new THREE.Group(), m = hw(c);
+  const tipo = LIB[LIBOF[c]].tipo;
+  // deita parafusos, pregos e cavilhas para aparecerem inteiros
+  if (["parafuso", "prego", "cavilha"].includes(tipo)) { m.rotation.z = Math.PI / 2; m.position.set(-0.008, 0.012, 0); }
+  if (tipo === "corredica") m.rotation.y = Math.PI / 2;
+  if (tipo === "rolete" || tipo === "porca") m.position.y = 0.012;
+  const sc = { corredica: 0.85, cola: 3, puxador: 2.4, sapata_l: 4.5, sapata_u: 5 }[tipo] ?? 6;
+  g.add(m); g.scale.setScalar(sc);
+  if (tipo === "parafuso") g.position.x = (LIB[LIBOF[c]].comp_mm / 2000) * sc;
+  const cell = at(new THREE.Group(), -1.47 + col * 0.42, 0.01, 1.12 + row * 0.4); cell.add(g);
+  add(code(cell, c), 1, { parent: board, hw: c, layout: `${c} ×${QTY[c]}`, off: V(0, 0.2, 0), delay: 0.3 + i * 0.03, dur: 0.1 });
+});
+
+// ---------- chamadas com linha: rotulos fora do movel ----------
+const overlay = document.getElementById("labels"), lines = document.getElementById("lines");
+const pool = new Map(), pv = new THREE.Vector3();
+const BODY_FB = [], BENCH_FB = [];
+for (const x of [-W / 2, W / 2]) for (const y of [0, HL + T]) for (const z of [-D / 2, D / 2]) BODY_FB.push(V(x, y, z));
+for (const x of [-FW / 2, FW / 2]) for (const y of [0, FH]) for (const z of [-DD / 2, DD / 2 + T]) BENCH_FB.push(V(x, y, z));
+function scr(v, w, h) { pv.copy(v).project(camera); return { x: ((pv.x + 1) / 2) * w, y: ((1 - pv.y) / 2) * h, ok: pv.z < 1 }; }
+const onBench = () => step >= 2 && step <= 6;
+// rotulos tambem selecionam: tocar no rotulo de uma ferragem acende todas as iguais
+function chip(key, cls, text, c) {
+  let el = pool.get(key);
+  if (!el) {
+    el = document.createElement("div"); overlay.appendChild(el); pool.set(key, el);
+    el.addEventListener("click", () => { const k = el.dataset.c; if (k) (selCode === k ? clearSel() : select(k)); });
+  }
+  el.dataset.c = c || "";
+  el.className = `co ${cls}`; if (el.textContent !== text) el.textContent = text; el.style.display = "";
+  return el;
+}
+function layoutCallouts() {
+  const w = stage.clientWidth, h = stage.clientHeight, used = new Set();
+  let svg = "";
+  if (step === 1) {
+    // mesa de conferencia: uma etiqueta curta em cada item
+    items.forEach((it) => {
+      if (!it.layout || !it.vis || it.t < 1) return;
+      if (selCode && it.obj.userData.code !== selCode) return;
+      const s = scr(it.obj.localToWorld(V(0, 0.02, 0)), w, h); if (!s.ok) return;
+      const key = "L" + it.layout, el = chip(key, `tag ${isPart(it.obj.userData.code) ? "" : "hw"}`, it.layout, it.obj.userData.code);
+      el.style.transform = `translate(${(s.x - el.offsetWidth / 2).toFixed(1)}px, ${(s.y - 28).toFixed(1)}px)`; used.add(key);
+    });
+  } else if (!selCode || !isPart(selCode)) {
+    // com uma ferragem selecionada, fica so o rotulo dela, com o contador
+    const list = [];
+    items.forEach((it) => {
+      if (!selCode && it.pl && it.vis && (step === 0 || it.step === step)) list.push({ key: "p" + it.pl, cls: "part", text: it.pl, c: it.obj.userData.code, wp: it.obj.localToWorld(it.plPos.clone()) });
+    });
+    if (step > 1) {
+      const groups = {};
+      items.forEach((it) => {
+        if (it.step !== step || it.layout) return;
+        const c = it.obj.userData.code;
+        if (!c || isPart(c) || it.noCount || (selCode && c !== selCode)) return;
+        const g = (groups[c] ??= { total: 0, done: 0, wp: null, anim: false });
+        g.total += 1; if (it.t >= 1) g.done += 1;
+        if (it.t > 0 && !g.anim) { g.wp = it.obj.localToWorld(V(0, 0, 0)); if (it.t < 1) g.anim = true; }
+      });
+      for (const [c, g] of Object.entries(groups)) {
+        if (!g.wp) continue;
+        // na etapa 6 a gaveta da bancada tambem conta
+        const extra = c === "G" && step === 6 ? 1 : 0;
+        list.push({ key: "h" + c, cls: "hw", c, text: `${c === "J" ? "Cola nos furos" : SHORT[c]} · ${g.done + extra}/${g.total + extra}`, wp: g.wp });
+      }
+    }
+    let minX = Infinity, maxX = -Infinity;
+    (onBench() ? BENCH_FB.map((c) => bench.localToWorld(c.clone())) : BODY_FB.map((c) => bodyG.localToWorld(c.clone()))).forEach((c) => {
+      const s = scr(c, w, h); minX = Math.min(minX, s.x); maxX = Math.max(maxX, s.x);
+    });
+    const cx = (minX + maxX) / 2, sides = { L: [], R: [] };
+    list.forEach((c) => { const s = scr(c.wp, w, h); if (!s.ok) return; c.ax = s.x; c.ay = s.y; sides[s.x < cx ? "L" : "R"].push(c); });
+    for (const side of ["L", "R"]) {
+      const arr = sides[side].sort((a, b) => a.ay - b.ay), GAP = 30;
+      arr.forEach((c, i) => { c.y = Math.max(c.ay, 16, i ? arr[i - 1].y + GAP : 16); });
+      for (let i = arr.length - 1; i >= 0; i--) arr[i].y = Math.min(arr[i].y, i === arr.length - 1 ? h - 40 : arr[i + 1].y - GAP);
+      arr.forEach((c) => {
+        const el = chip(c.key, `${c.cls} ${side}`, c.text, c.c), lw = el.offsetWidth;
+        const x = side === "L" ? Math.max(minX - 26, lw + 8) : Math.min(maxX + 26, w - lw - 8);
+        el.style.transform = `translate(${side === "L" ? x - lw : x}px, ${c.y - 12}px)`;
+        const ex = side === "L" ? x + 12 : x - 12;
+        svg += `<path d="M${c.ax.toFixed(1)} ${c.ay.toFixed(1)} L${ex.toFixed(1)} ${c.y.toFixed(1)} L${x.toFixed(1)} ${c.y.toFixed(1)}"/><circle cx="${c.ax.toFixed(1)}" cy="${c.ay.toFixed(1)}" r="3.5"/>`;
+        used.add(c.key);
+      });
+    }
+  }
+  if (step === 1 && !selCode) {
+    const s = scr(V(-1.72, 0.02, 0.9), w, h);
+    if (s.ok) { const el = chip("trayNote", "note", "Ferragens ampliadas"); el.style.transform = `translate(${s.x.toFixed(1)}px, ${(s.y - 12).toFixed(1)}px)`; used.add("trayNote"); }
+  }
+  lines.innerHTML = svg;
+  pool.forEach((el, k) => { if (!used.has(k)) el.style.display = "none"; });
+}
+
+// ---------- estado e animacao ----------
+let step = 0, prog = 1, playing = false, drawMode = false;
+const DUR = 6;
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+const clamp = (x) => Math.min(Math.max(x, 0), 1);
+const local = (it, p) => (p >= 1 ? 1 : clamp((p - it.delay) / it.dur));
+// posicao da gaveta na bancada em cada etapa: [giro em X, altura]
+const POSE = { 2: [Math.PI / 2, DD / 2 + T], 3: [Math.PI / 2, DD / 2 + T], 4: [Math.PI / 2, DD / 2 + T], 5: [Math.PI, FH], 6: [0, 0] };
+function benchPose() {
+  if (!onBench()) { bench.rotation.x = 0; bench.position.y = 0; return; }
+  const p1 = POSE[step], p0 = POSE[step - 1] || p1, k = ease(clamp(prog / 0.14)), turn = p0 !== p1 && p0[0] !== p1[0];
+  bench.rotation.x = p0[0] + (p1[0] - p0[0]) * k;
+  bench.position.y = p0[1] + (p1[1] - p0[1]) * k + (turn ? Math.sin(k * Math.PI) * 0.16 : 0);
+}
+
+// janelas em que a comoda fica deitada de costas: [deita, levanta] (fracao da etapa)
+const TILT = { 7: [0.8, 0.95], 9: [0.5, 0.93] };
+function bodyPose() {
+  // gira em torno da quina de baixo de tras, mostra o fundo e volta
+  const w = TILT[step];
+  const th = w ? (Math.PI / 2) * (ease(clamp((prog - w[0]) / 0.07)) - ease(clamp((prog - w[1]) / 0.05))) : 0;
+  bodyG.rotation.x = -th;
+  bodyG.position.set(0, (D / 2) * Math.sin(th), -D / 2 + (D / 2) * Math.cos(th));
+}
+function apply() {
+  benchPose(); bodyPose();
+  tray.visible = step === 1 && !drawMode; // a bandeja de ferragens so existe na mesa de conferencia
+  let active = null;
+  items.forEach((it) => {
+    const isNow = it.step === step && step > 1;
+    let vis;
+    if (step === 1) vis = !!it.layout;
+    else if (it.layout) vis = false;
+    else if (step === 0) vis = it.until == null && !it.onlyStep;
+    else vis = it.step <= step && (it.until == null || step < it.until) && (!it.onlyStep || it.onlyStep === step);
+    const t = it.step === step && step > 0 ? local(it, prog) : 1;
+    if (it.step === step && t <= 0) vis = false;
+    if (it.onlyStep && prog >= it.delay + it.dur + 0.12) vis = false; // a cola some depois de usada
+    it.obj.visible = vis;
+    const e = ease(t);
+    if (it.path) it.path(it, t); else it.obj.position.copy(it.base).addScaledVector(it.off, 1 - e);
+    if (it.spin) { it.obj.quaternion.copy(it.baseQ); it.obj.rotateY(-it.spin * Math.PI * 2 * t); }
+    if (it.grow) it.obj.scale.setScalar(Math.max(e, 0.001));
+    it.vis = vis; it.t = t;
+    if (vis && isNow && (it.spin || it.nail) && t > 0 && t < 1) active = it;
+  });
+  tDriver.visible = false; tHammer.visible = false;
+  if (!active) return;
+  const wp = new THREE.Vector3(); active.obj.getWorldPosition(wp);
+  const up = V(0, 1, 0).applyQuaternion(active.obj.getWorldQuaternion(new THREE.Quaternion()));
+  if (active.spin) {
+    tDriver.visible = true; tDriver.position.copy(wp).addScaledVector(up, 0.001);
+    tDriver.quaternion.setFromUnitVectors(V(0, 1, 0), up);
+    tDriver.rotateY(-active.spin * Math.PI * 2 * active.t);
+  } else {
+    tHammer.visible = true;
+    tHammer.quaternion.setFromUnitVectors(V(1, 0, 0), up.clone().negate());
+    tHammer.position.copy(wp).addScaledVector(up, 0.058 + 0.05 * Math.abs(Math.sin(active.t * Math.PI * 3)));
+  }
+}
+
+// camera por etapa: [azimute, elevacao, distancia, alvo y, alvo z, alvo x]
+let camFrom = null, camTo = null, camT = 1, camMoved = false;
+function camFor(c) {
+  const [az, el, dist, ty, tz = 0, tx = 0] = c; const target = V(tx, ty, tz);
+  const pos = V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist).add(target);
+  return { pos, target };
+}
+function goCam(i, instant) {
+  const c = (Array.isArray(i) ? i : STEPS[i].cam).slice();
+  // tela estreita (celular): afasta a camera para a mesa de pecas caber inteira
+  if (i === 1 && camera.aspect < 1.2) c[2] *= Math.min(1.6, 1.2 / camera.aspect);
+  camTo = camFor(c);
+  if (instant) { camera.position.copy(camTo.pos); controls.target.copy(camTo.target); camT = 1; return; }
+  camFrom = { pos: camera.position.clone(), target: controls.target.clone() }; camT = 0;
+}
+
+// ---------- tocar numa peca ou num item da lista ----------
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const selMat = new THREE.MeshStandardMaterial({ color: "#e8914a", emissive: "#b8692d", emissiveIntensity: 0.45, roughness: 0.5 });
+const selDraw = new THREE.MeshBasicMaterial({ color: "#f3b07a", polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const ghost = new THREE.MeshStandardMaterial({ color: "#cdbfa9", transparent: true, opacity: 0.14, depthWrite: false });
+const ghostDraw = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.3, depthWrite: false });
+const edgeGhost = new THREE.LineBasicMaterial({ color: "#d6d6d6" });
+let selCode = null, down = null;
+const shown = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+function refreshMaterials() {
+  meshes.forEach((m) => {
+    const inSel = selCode && (m.mesh.userData.code === selCode || (selCode === "G" && m.mesh.userData.root?.userData.code === "G"));
+    m.mesh.material = selCode ? (inSel ? (drawMode ? selDraw : selMat) : (drawMode ? ghostDraw : ghost)) : (drawMode ? m.draw : m.sala);
+    m.mesh.castShadow = !selCode || inSel;
+    m.mesh.children.forEach((c) => { if (c.userData.edge) { c.visible = drawMode; c.material = selCode && !inSel ? edgeGhost : edgeM; } });
+  });
+  document.querySelectorAll(".ref").forEach((b) => b.classList.toggle("sel", b.dataset.c === selCode));
+}
+function usedIn(c) {
+  const s = STEPS_OF[c] || [];
+  return s.length ? `Etapa${s.length > 1 ? "s" : ""} ${s.map((i) => `${i} (${STEPS[i].t})`).join(", ")}` : "";
+}
+function select(c) {
+  selCode = c; refreshMaterials();
+  const info = document.getElementById("info"), L = LIB[LIBOF[c]];
+  const dim = isPart(c) ? (DIM[c] || "Medida não informada no PDF") : (L?.obs || "");
+  info.innerHTML = `<span class="ic">${c}</span><div><b>${P[c]}</b>${dim ? `<small>${dim}</small>` : ""}<small>Quantidade total: ${QTY[c]}</small><small>${usedIn(c)}</small></div><button id="infoX" aria-label="Fechar">×</button>`;
+  info.hidden = false; document.getElementById("infoX").onclick = clearSel;
+}
+function clearSel() { if (!selCode) return; selCode = null; refreshMaterials(); document.getElementById("info").hidden = true; }
+function pick(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  // ferragem e pequena: um toque a ate 22 px dela ja seleciona
+  const tx = e.clientX - r.left, ty = e.clientY - r.top;
+  let best = null, bd = 22;
+  items.forEach((it) => {
+    const c = it.obj.userData.code;
+    if (!c || isPart(c) || c === "G" || !shown(it.obj)) return;
+    const s = scr(it.obj.getWorldPosition(new THREE.Vector3()), r.width, r.height);
+    const dd = Math.hypot(s.x - tx, s.y - ty);
+    if (s.ok && dd < bd) { bd = dd; best = c; }
+  });
+  if (best) return select(best);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects([furniture, board], true).find((h) => h.object.isMesh && h.object.userData.code && shown(h.object));
+  if (!hit) return clearSel();
+  select(hit.object.userData.code);
+}
+renderer.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
+  if (moved < 6) pick(e);
+});
+
+// ---------- interface ----------
+const $ = (id) => document.getElementById(id);
+const progEl = $("prog");
+progEl.style.gridTemplateColumns = `repeat(${STEPS.length}, 1fr)`;
+STEPS.forEach((s, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Etapa ${i}: ${s.t}`); b.onclick = () => go(i); progEl.appendChild(b); });
+const JUMPS = [["Gavetas", 2, 6], ["Corpo", 7, 10], ["Encaixe", 11, 11]];
+JUMPS.forEach(([n, a]) => { const b = document.createElement("button"); b.textContent = n; b.onclick = () => go(a); $("jump").appendChild(b); });
+$("dims").innerHTML = `Ferramentas: ${PROD.ferramentas.join(", ")}<br>Medidas das peças: não informadas no PDF`;
+
+function refRow([c, q], per) {
+  const each = per && c !== "G" && c !== "J"; // cola e gaveta nao multiplicam por 10
+  const sub = each ? `<small>${q * 10} no total</small>` : "";
+  return `<button class="ref ${isPart(c) ? "" : "hw"}" data-c="${c}"><span class="c">${c}</span><span class="n">${P[c]}</span><span class="q">× ${q}${each ? " por gaveta" : ""}${sub}</span></button>`;
+}
+function ui() {
+  const s = STEPS[step];
+  $("num").textContent = String(step).padStart(2, "0");
+  $("of").textContent = `de ${LAST}`;
+  $("part").textContent = s.part || "";
+  $("title").textContent = s.t; $("text").textContent = s.x; $("src").textContent = s.src;
+  $("warn").hidden = !s.warn; $("warn").innerHTML = s.warn ? `<b>Atenção</b>${s.warn}` : "";
+  $("tool").textContent = s.tool ? `Ferramenta: ${s.tool}` : "";
+  $("refsTitle").textContent = s.refsTitle || "Peças e ferragens desta etapa";
+  $("refs").innerHTML = s.all
+    ? `<div class="grp">Peças (${ALL_PARTS.length})</div>` + ALL_PARTS.map((c) => refRow([c, QTY[c]])).join("") + `<div class="grp">Ferragens (${ALL_HW.length})</div>` + ALL_HW.map((c) => refRow([c, QTY[c]])).join("")
+    : s.refs.map((r) => refRow(r, s.per)).join("");
+  document.querySelectorAll(".ref").forEach((b) => { b.onclick = () => (selCode === b.dataset.c ? clearSel() : select(b.dataset.c)); });
+  [...progEl.children].forEach((b, i) => { b.className = i === step ? "on" : i < step ? "done" : ""; b.setAttribute("aria-current", i === step ? "step" : "false"); });
+  [...$("jump").children].forEach((b, i) => b.classList.toggle("on", step >= JUMPS[i][1] && step <= JUMPS[i][2]));
+  $("pct").textContent = step === LAST && prog >= 1 ? "Montagem concluída" : step < 2 ? "Antes de começar" : `Etapa ${step} de ${LAST}`;
+  $("prev").disabled = step === 0; $("next").disabled = step === LAST; $("again").disabled = step < 2;
+  $("play").textContent = playing ? "Pausar" : "Reproduzir";
+}
+function go(i) {
+  step = Math.max(0, Math.min(LAST, i));
+  prog = step === 0 ? 1 : 0; playing = step > 0;
+  camMoved = false; clearSel(); goCam(step); ui(); apply();
+}
+$("prev").onclick = () => go(step - 1);
+$("next").onclick = () => go(step + 1);
+function restart() { prog = 0; camMoved = false; goCam(step); playing = true; apply(); ui(); }
+$("play").onclick = () => {
+  if (step < 2) return go(step + 1);
+  if (playing) playing = false; else if (prog >= 1) return restart(); else playing = true;
+  ui();
+};
+$("again").onclick = () => { if (step >= 2) restart(); };
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") go(step + 1);
+  else if (e.key === "ArrowLeft") go(step - 1);
+  else if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key === "Escape") clearSel();
+});
+function setMode(d) {
+  drawMode = d; $("mSala").setAttribute("aria-pressed", String(!d)); $("mDraw").setAttribute("aria-pressed", String(d));
+  $("app").classList.toggle("draw", d);
+  scene.background = d ? DRAW_BG : SALA_BG; scene.fog.color.copy(scene.background);
+  room.visible = !d; drawGrid.visible = d; renderer.shadowMap.enabled = !d; tray.visible = step === 1 && !d;
+  refreshMaterials();
+  [tDriver, tHammer].forEach((t) => t.traverse((m) => { if (m.isMesh) { m.userData.mat ??= m.material; m.material = d ? drawHw : m.userData.mat; } }));
+}
+$("mSala").onclick = () => setMode(false);
+$("mDraw").onclick = () => setMode(true);
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+
+const clock = new THREE.Clock();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (playing) { prog = Math.min(prog + dt / (reduce ? 0.01 : STEPS[step].dur || (step === 1 ? 2.5 : DUR)), 1); if (prog >= 1) { playing = false; ui(); } apply(); }
+  const st = STEPS[step];
+  if (playing && st.cam2 && !camMoved && prog >= st.camAt) { camMoved = true; goCam(st.cam2); }
+  if (playing && st.cam3 && camMoved !== 3 && prog >= st.cam3At) { camMoved = 3; goCam(st.cam3); }
+  if (camT < 1 && camFrom) {
+    camT = Math.min(camT + dt / 1.1, 1); const k = 1 - Math.pow(1 - camT, 3);
+    camera.position.lerpVectors(camFrom.pos, camTo.pos, k); controls.target.lerpVectors(camFrom.target, camTo.target, k);
+  }
+  if (step === 0 && camT >= 1 && !selCode) furniture.rotation.y += dt * 0.15; else furniture.rotation.y *= 0.92;
+  controls.update(); renderer.render(scene, camera); layoutCallouts();
+});
+
+// ---------- marca do cliente (so na versao para o cliente: build.py com marca.json) ----------
+if (MARCA) {
+  document.title = `${MARCA.modelo} · ${MARCA.nome}`;
+  document.querySelector(".brand").innerHTML = `<img src="${MARCA.logo}" alt="${MARCA.nome}">Guia do montador · ${MARCA.modelo}`;
+  // quadro na parede da sala: logo em cima, modelo embaixo
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 1600; c.height = 760; const g = c.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+    const sc = Math.min(1400 / img.width, 440 / img.height), w = img.width * sc, h = img.height * sc;
+    g.drawImage(img, (c.width - w) / 2, 70, w, h);
+    g.fillStyle = MARCA.cor || "#231d16"; g.font = "600 92px Barlow, 'Segoe UI', sans-serif"; g.textAlign = "center";
+    g.fillText(MARCA.modelo, c.width / 2, 660);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.63, 0.03), new THREE.MeshStandardMaterial({ color: "#2a2a2a", roughness: 0.5 }));
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.57), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }));
+    pic.position.z = 0.016; frame.add(pic);
+    // um pouco a esquerda: as cameras olham da direita
+    frame.position.set(-0.4, 1.3, -1.585); frame.castShadow = true; room.add(frame);
+  };
+  img.src = MARCA.logo;
+}
+
+// para testes automaticos: abre direto numa etapa e num ponto da animacao
+window.guia = { go, select, clearSel, at(p) {
+  prog = p; playing = false; const st = STEPS[step];
+  if (st.cam3 && p >= st.cam3At) goCam(st.cam3, true); else if (st.cam2 && p >= st.camAt) goCam(st.cam2, true);
+  apply(); ui();
+} };
+resize(); goCam(0, true); ui(); apply();
+</script>
