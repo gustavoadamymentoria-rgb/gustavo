@@ -1,8 +1,8 @@
 import {createRequire} from 'module';const require=createRequire('/');const {chromium}=require('playwright');
 import fs from 'fs';import {B,serve} from './lib.mjs';
-const [,,name,mode,w0='0',wn='1']=process.argv;const FPS=30;const port=9100+Math.floor(Math.random()*800);
+const [,,name,mode,w0='0',wn='1']=process.argv;const FPS=30;const port=31000+Math.floor(Math.random()*20000);
 const srv=await serve(port);const br=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const tmp=fs.readFileSync(B+'src/'+(name.startsWith('b_')?'shotsb.js':'shots.js'),'utf8');globalThis.window={};(0,eval)(tmp);const S=globalThis.window.SHOTS[name];
+const tmp=fs.readFileSync(B+'src/'+(name.startsWith('c_')?'shotsc.js':name.startsWith('b_')?'shotsb.js':'shots.js'),'utf8');globalThis.window={};(0,eval)(tmp);const S=globalThis.window.SHOTS[name];
 const pg=await br.newPage({viewport:{width:S.vp[0],height:S.vp[1]},deviceScaleFactor:S.vp[2]});pg.on('pageerror',e=>console.log('ERRO',name,e.message));
 await pg.goto(`http://localhost:${port}/guia.html`);await pg.waitForFunction(()=>window.guia&&window.V3,{timeout:90000});
 await pg.addScriptTag({content:tmp});await pg.evaluate(()=>document.fonts.ready);

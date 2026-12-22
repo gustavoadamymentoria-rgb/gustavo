@@ -11,3 +11,7 @@
 
 ## Tela final com a logo da Linxia (A e B)
 - `fontes/logo.js` desenha a assinatura; usa `fontes/logo-linxia-2x.png` (no render fica em `b/logo2.png`). Original: `logo-linxia.png`, 480 px, do "Controle Linxia". A logo e prata e dourada: usar sempre em fundo escuro. Trocar por arquivo maior/vetor quando houver.
+
+## Video do site (institucional, sem narracao)
+- `manual-3d-site.mp4` (1920x1080, 2min08), `manual-3d-site-leve.mp4` (720p, para a pagina abrir rapido), `manual-3d-site-capa.jpg` (capa).
+- `fontes/site/`: cenas (`shotsc.js`), composicao e textos das legendas (`compc.html`, lista CAP), trilha (`somc.py`). Filmar: `capc.sh`. Render: `render.mjs a INICIO FIM c` (3855 quadros).
