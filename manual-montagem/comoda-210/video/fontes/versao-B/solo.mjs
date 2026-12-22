@@ -1,0 +1,5 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/')('playwright');import {serve,B} from './lib.mjs';
+const s=await serve(9951),b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:900,height:220},deviceScaleFactor:1.5});await p.goto('http://localhost:9951/guia.html');await p.waitForFunction(()=>window.V3);
+await p.evaluate(()=>{document.documentElement.classList.add('alfa');document.getElementById('app').className='app clean';window.__dt=1/30;guia.fixa();V3.scene.background=null;V3.room.visible=V3.furniture.visible=V3.board.visible=false;window.dispatchEvent(new Event('resize'))});await p.waitForTimeout(300);
+for(const c of 'ABRS'){await p.evaluate(c=>{if(window.G0)V3.scene.remove(G0);window.G0=V3.showcase(c)[0];G0.scale.setScalar(10);V3.scene.add(G0);V3.controls.enabled=false;V3.controls.update=()=>{};V3.camera.near=.01;V3.camera.position.set(0,.03,.19);V3.camera.lookAt(0,0,0);V3.camera.updateProjectionMatrix();guia.redraw();__frame()},c);await p.screenshot({path:B+`b/p${c}.png`,omitBackground:true})}
+await b.close();s.close();

@@ -3,3 +3,8 @@
 - `fontes/`: `cap.mjs` filma o guia 3D quadro a quadro (cenas em `shots.js`), `comp.html` + `render.mjs` montam textos e transicoes, `som.py` faz trilha e efeitos. `palavras.json` = tempo de cada palavra da narracao.
 - Ordem: capall.sh, meas.mjs, render.mjs, som.py, ffmpeg. As pastas de trabalho estao fixas em `lib.mjs`, `capall.sh`, `render.mjs`, `som.py` e `asr.py` (variavel B): ajustar antes de rodar. O `comp.html` ja traz as medidas de `bx.json`.
 - A narracao original repete o convite no fim ("fabrica de imoveis"); o corte em 47,62 s tira a repeticao.
+
+## Versao B (teste A/B)
+- `reels-manual-3d-versao-B.mp4`: 1080x1920, 57 s. Gancho: "Voce caprichou no movel inteiro... e mandou isso aqui dentro da caixa."
+- `fontes/versao-B/`: cenas (`shotsb.js`), parafusos recortados (`solo.mjs`), montagem (`mkb.py` gera `compb.html` a partir de `comp.html`), som (`somb.py`, mesma trilha da A). Render: `render.mjs a INICIO FIM b`.
+- O QR code do video contem so o texto "Comenta MANUAL"; trocar pelo endereco do manual quando ele estiver no ar.
