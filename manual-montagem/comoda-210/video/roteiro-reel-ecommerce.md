@@ -40,4 +40,6 @@ Seu cliente não precisa esperar nem pagar montador. Qualquer pessoa pode montar
 #ecommerce #moveisonline #industriamoveleira #manualdemontagem #3d
 
 ## Resposta automática
-A conversa MANUAL do Zernio já vale para todos os posts; não criar outra. Antes de postar: tratar "Tenho loja" como possível cliente.
+A conversa MANUAL do Zernio já vale para todos os posts; não criar outra. "Tenho loja" agora recebe pergunta própria, etiqueta manual3d-loja e passa para a Linxia.
+
+Enviado ao Instagram em 22/12/2026 (Zernio, post 6b2b0147dd7ec9afe4fbe6d9). Capa: `capa-reel-ecommerce.jpg`.
