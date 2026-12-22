@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto((AP / "index.html").as_uri())
     pg.wait_for_function("window.guia !== undefined", timeout=60000)
-    pg.evaluate("guia.ao(true)")
+    pg.evaluate("guia.fixa()")
     n = pg.evaluate(CONTA)
     for c, q in {**PROD["pecas"], **PROD["ferragens"]}.items():
         if c != "J" and n.get(c) != q["qtd"]:  # a cola nao se conta por peca
