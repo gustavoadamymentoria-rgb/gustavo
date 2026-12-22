@@ -6,6 +6,7 @@
   "espaco": "2,00 × 2,00 m",
   "ferramentas": ["Chave Phillips", "Martelo de borracha", "Martelo"],
   "limites": { "tampo_kg": 25, "gaveta_kg": 5 },
+  "repeticao": { "ate_etapa": 6, "vezes": 10, "obs": "as etapas 2 a 6 montam 1 gaveta; vale 10 na conta" },
   "medidas_obs": "O PDF não traz as medidas das peças. O 3D usa medidas estimadas pelo desenho, só para mostrar a montagem.",
   "pecas": {
     "1": { "nome": "Lateral esquerda", "qtd": 1, "medida": null },

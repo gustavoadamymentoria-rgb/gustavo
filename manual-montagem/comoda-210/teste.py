@@ -11,8 +11,8 @@ W, H = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (1440, 860
 OUT = AP / "teste"
 OUT.mkdir(exist_ok=True)
 PROD = json.loads((AP / "produto.json").read_text(encoding="utf-8"))
-CONTA = """() => { const n = {}; guia.items.forEach((it) => { const c = it.hw || it.code;
-  if (!c || it.layout || it.grow || it.noCount || c === 'G') return; n[c] = (n[c] || 0) + (it.step <= 6 ? 10 : 1); }); return n; }"""
+CONTA = """(rep) => { const n = {}; guia.items.forEach((it) => { const c = it.hw || it.code;
+  if (!c || it.layout || it.grow || it.noCount || c === 'G') return; n[c] = (n[c] || 0) + (it.step <= rep.ate_etapa ? rep.vezes : 1); }); return n; }"""
 args = ["--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"]
 with sync_playwright() as p:
     b = p.chromium.launch(args=args)
@@ -22,9 +22,9 @@ with sync_playwright() as p:
     pg.goto((AP / "index.html").as_uri())
     pg.wait_for_function("window.guia !== undefined", timeout=60000)
     pg.evaluate("guia.fixa()")
-    n = pg.evaluate(CONTA)
+    n = pg.evaluate(CONTA, PROD.get("repeticao", {"ate_etapa": 0, "vezes": 1}))
     for c, q in {**PROD["pecas"], **PROD["ferragens"]}.items():
-        if c != "J" and n.get(c) != q["qtd"]:  # a cola nao se conta por peca
+        if not q.get("lib", "").startswith("cola") and n.get(c) != q["qtd"]:  # a cola nao se conta por peca
             print(f"CONTA NAO FECHA: {c} no 3D {n.get(c)}, no PDF {q['qtd']}")
     for s in range(pg.evaluate("guia.n")):
         pg.evaluate(f"guia.go({s}, false)")
