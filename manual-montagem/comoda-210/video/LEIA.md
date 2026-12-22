@@ -15,3 +15,4 @@
 ## Video do site (institucional, sem narracao)
 - `manual-3d-site.mp4` (1920x1080, 2min08), `manual-3d-site-leve.mp4` (720p, para a pagina abrir rapido), `manual-3d-site-capa.jpg` (capa).
 - `fontes/site/`: cenas (`shotsc.js`), composicao e textos das legendas (`compc.html`, lista CAP), trilha (`somc.py`). Filmar: `capc.sh`. Render: `render.mjs a INICIO FIM c` (3855 quadros).
+- Capa nova ("Do papel ao 3D"): quadro 144 do video; `prompt-capa-flow.md` tem o prompt para uma versao em IA.

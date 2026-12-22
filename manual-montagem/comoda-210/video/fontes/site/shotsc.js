@@ -7,7 +7,16 @@ const clean=s=>{app.className='app clean';guia.go(s,false);V3.spun()},norm=s=>{a
 const camAt=(s,p,d=.09)=>{const A=V3.STEPS[s].acts;let i=A.findIndex(x=>p<x[0]-1e-6);if(i<0)i=A.length-1;const c=pad(A[i][2]);if(!i)return c;return mixA(pad(A[i-1][2]),c,sm((p-A[i-1][0])/d))};
 const run=(s,p,on=true,d)=>{V3.prog(p,on&&p<1);V3.cam(camAt(s,p,d))};
 const press=(sel,on)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(on)));
+// capa/abertura: comoda que se abre em pecas, fundo transparente; d = versao desenho
+const capa=d=>({vp:[1280,720,1.5],alpha:1,a:0,b:6.6,init(){document.documentElement.classList.add('alfa');clean(0);if(d)$q('#modo').click();V3.scene.background=null;V3.room.visible=false;
+  V3.scene.traverse(o=>{if(o.type==='GridHelper'||(o.isLineSegments&&o.parent===V3.scene))o.visible=false});
+  this.l=V3.items.filter(i=>i.vis).map(i=>{const c=i.obj.userData.code,p=i.base;let v=null,d=0;
+   if(c==='G'){const row=Math.round(p.y/.155),s=p.x<0?-1:1;v=[s*.09,(row-2.5)*.055,.20+(5-row)*.075];d=.02+(5-row)*.05+(s>0?.03:0)}
+   else if(c==='3')v=[0,.36,0],d=.25;else if(c==='1'||c==='2')v=[(p.x<0?-1:1)*.36,0,0],d=.3;else if(c==='9')v=[0,0,-.4],d=.36;else if(c==='11')v=[0,-.14,0],d=.36;else if(c==='8')v=[0,-.2,p.z>0?.12:-.12],d=.36;else if(c==='12')v=[0,0,-.2],d=.36;else if(c==='10')v=[0,0,0],d=.3;return{i,v,d}})},
+ f(t){V3.prog(1,false);const T=ph(t,1.5,4.3);this.l.forEach(({i,v,d})=>{if(!v){i.obj.visible=T<=0;return}const k=out((T-d*.9)/.6);i.obj.position.set(i.base.x+v[0]*k,i.base.y+v[1]*k,i.base.z+v[2]*k);if(i.obj.userData.code==='G')i.obj.children.forEach(c=>c.visible=true)});
+  const k=sm(t/6);V3.cam([mix(-.85,-.52,k),mix(.14,.25,k),mix(2.7,3.75,sm(ph(t,1.2,3.6))),.45,0,mix(-.45,-.66,k)])}});
 window.SHOTS={
+ c_capa:capa(0),c_capd:capa(1),
  c_hero:{vp:[1280,720,1.5],a:0,b:6.6,init(){clean(0)},f(t){const k=out(t/6.5);V3.cam([mix(-1.0,.38,k),mix(.06,.2,k),mix(1.5,3.0,k),mix(.62,.42,k),0,mix(-.1,-.68,out(t/4.5))])}},
  c_over:{vp:W,a:0,b:8,init(){norm(0)},f(t){V3.cam([mix(-.45,.65,sm(t/8)),.2,2.95,.43,0,0])}},
  c_overp:{vp:C,a:0,b:8,init(){norm(0)},f(t){V3.cam([mix(.65,-.35,sm(t/8)),.2,2.95,.43,0,0])}},
