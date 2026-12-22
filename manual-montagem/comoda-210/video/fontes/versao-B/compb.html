@@ -86,10 +86,10 @@ async function draw(t){TT=t;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter
   title([['Qual parafuso é?',34.34]],290,156,'#fff',t,35.86);title([['Toca e compara.',35.95]],290,156,'#fff',t,37.5);
   const[x,y]=P(...BX2.paraf),mk=sm(ph(t,35.4,36.12));touch(x+(1-mk)*220,y+(1-mk)*330,sm(ph(t,35.3,35.6))*(1-ph(t,36.4,36.6)),ph(t,36.1,36.22)*(1-ph(t,36.35,36.45)));ripple(x,y,t,36.22);
   // os 4 na mesma escala
-  const ex=sm(ph(t,41.05,41.3));if(t>37.4){let i=0;for(const[c,mm,a]of[['A',40,37.68],['B',25,38.4],['R',20,39.36],['S',12,40.0]]){const k=out(ph(t,a-.08,a+.4)),Y=560+i++*300;if(k<=0)continue;const im0=await im(`/b/p${c}.png`),L=760,h=L*220/900,pw=L*mm/46;g.save();g.translate(-ex*1200*(1+i*.1),0);g.globalAlpha=c01(k*2);g.fillStyle='rgba(255,255,255,.07)';rr(60,Y-125,960,250,30);g.fill();
+  const ex=sm(ph(t,41.05,41.3));if(t>37.4){let i=0;for(const[c,mm,a]of[['A',40,37.68],['B',25,38.4],['R',20,39.36],['S',12,40.0]]){const k=out(ph(t,a-.08,a+.4)),Y=560+i++*300;if(k<=0)continue;const im0=await im(`/b/p${c}.png`),L=680,h=L*220/900,pw=L*mm/46;g.save();g.translate(-ex*1200*(1+i*.1),0);g.globalAlpha=c01(k*2);g.fillStyle='rgba(255,255,255,.07)';rr(60,Y-125,960,250,30);g.fill();
     g.save();g.translate(100-(1-k)*700,Y-38);g.rotate(0);const off=(L-pw)/2-12;g.drawImage(im0,-off,-h/2,L,h);g.restore();
     g.strokeStyle=OR;g.lineWidth=8;g.lineCap='round';const x1=100+pw*k;g.beginPath();g.moveTo(100,Y+76);g.lineTo(x1,Y+76);g.moveTo(100,Y+58);g.lineTo(100,Y+94);g.moveTo(x1,Y+58);g.lineTo(x1,Y+94);g.stroke();
-    g.textAlign='right';g.fillStyle='#fff';g.font=D(100);const nn=Math.round(mm*k);g.fillText(nn+' mm',985,Y+(i===1?100:34));g.restore()}
+    g.textAlign='right';g.fillStyle='#fff';g.font=D(100);const nn=Math.round(mm*k);g.fillText(nn+' mm',985,Y+34);g.restore()}
    title([['4 parafusos.',37.62]],290,170,'#fff',t,41.2)}}
  else if(t<44.92){dark(t);ENT=[41.2];const P=await phone([[await shot('b_volta',t),1]],W/2,mix(2050,430,out(ph(t,41.25,41.85))));title([['Se perdeu?',41.4]],290,176,'#fff',t,42.36);title([['Volta.',42.42]],290,190,'#fff',t,43.08);title([['Gira.',43.12]],290,190,'#fff',t,43.74);title([['Olha por trás.',43.8]],290,164,'#fff',t);
   const kr=sm(ph(t,43.1,44.4)),a1=sm(ph(t,42.95,43.12))*(1-ph(t,44.4,44.6));const[x,y]=P(mix(320,70,kr),mix(480,470,kr));touch(x,y,a1,1);
