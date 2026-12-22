@@ -104,7 +104,8 @@ async function draw(t){TT=t;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter
   const k=out(ph(t,49.75,50.2)),go=ph(t,50.95,51.65),e=sm(go);if(t<51.66)await page(1,1148,812,mix(.42,.05,e),W/2,mix(mix(-600,1010,k),960,e),mix(.05,-.3,e));
   title([['Você manda o PDF.',49.8]],300,140,INK,t,51.14);title([['A gente devolve',51.2],['em 3D.',52.2]],300,152,INK,t,53.05);title([['Comenta',53.12],['MANUAL',53.72]],270,180,INK,t);
   const c=back(ph(t,53.15,53.6));if(c>0){g.save();g.translate(W/2,1420);g.scale(mix(.8,1,c),mix(.8,1,c));g.globalAlpha=c01(c);g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(-400,-62,800,124,62);g.fill();g.shadowColor='transparent';g.textAlign='left';const s='MANUAL'.slice(0,Math.floor(ph(t,53.72,54.3)*6.01));g.font=T(48,s?700:400);g.fillStyle=s?INK:'#8c847a';g.fillText(s||'Adicione um comentário',-350,17);if(s&&t%.8<.45)g.fillRect(-346+g.measureText(s).width,-28,4,54);g.font=T(42,700);g.textAlign='right';g.fillStyle=t>54.4?'#ad5a1f':'#c9c1b7';if(s)g.fillText('Publicar',350,15);g.restore();ripple(W/2+265,1420,t,54.7)}
-  const l=out(ph(t,55.2,55.7));if(l>0){g.save();g.globalAlpha=l;g.textAlign='center';g.fillStyle=INK;g.font=D(84);g.fillText('Linxia',W/2,1610+(1-l)*30);g.restore()}}
+  await assinatura(t,55.1,270,180);}
 }
 const BX2={paraf:[122,212]};
 </script>
+<script src="logo.js"></script>

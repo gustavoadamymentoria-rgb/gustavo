@@ -8,3 +8,6 @@
 - `reels-manual-3d-versao-B.mp4`: 1080x1920, 57 s. Gancho: "Voce caprichou no movel inteiro... e mandou isso aqui dentro da caixa."
 - `fontes/versao-B/`: cenas (`shotsb.js`), parafusos recortados (`solo.mjs`), montagem (`mkb.py` gera `compb.html` a partir de `comp.html`), som (`somb.py`, mesma trilha da A). Render: `render.mjs a INICIO FIM b`.
 - O QR code do video contem so o texto "Comenta MANUAL"; trocar pelo endereco do manual quando ele estiver no ar.
+
+## Tela final com a logo da Linxia (A e B)
+- `fontes/logo.js` desenha a assinatura; usa `fontes/logo-linxia-2x.png` (no render fica em `b/logo2.png`). Original: `logo-linxia.png`, 480 px, do "Controle Linxia". A logo e prata e dourada: usar sempre em fundo escuro. Trocar por arquivo maior/vetor quando houver.
