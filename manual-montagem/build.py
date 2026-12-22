@@ -28,7 +28,7 @@ def main(prod_dir):
     if faltando:
         sys.exit(f"Ferragens sem cadastro na biblioteca: {', '.join(faltando)}")
 
-    usados = {k: lib[k] for k in {f["lib"] for f in prod["ferragens"].values()}}
+    usados = {k: lib[k] for k in dict.fromkeys(f["lib"] for f in prod["ferragens"].values())}
     dados = "/*<DADOS>*/const LIB = " + json.dumps(usados, ensure_ascii=False) + "; const PROD = " + json.dumps(prod, ensure_ascii=False) + ";/*</DADOS>*/"
     page = pasta / "index.html"
     html = page.read_text(encoding="utf-8")
