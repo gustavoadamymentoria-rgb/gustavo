@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');const W=1080,H=1920,FPS=30;
+const c01=x=>Math.min(Math.max(x,0),1),sm=x=>{x=c01(x);return x*x*(3-2*x)},out=x=>1-Math.pow(1-c01(x),4),ph=(t,a,b)=>c01((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+const back=x=>{x=c01(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const INK='#211d19',CREAM='#fbfaf8',TERRA='#9c4c17',OLD='#cfcfcc',D=(s)=>`700 ${s}px "Barlow Condensed"`,T=(s,w=500)=>`${w} ${s}px Barlow`;
+const BX={"acao":[195,565],"paraf":[122.1,211.7],"nome":[126,378,276,428],"qtd":[126,427,276,450],"small":["Quantidade total: 46","Entra nas etapas 3, 8"],"med":[22,591,332,616],"chk":[349,439,66],"copia":[195,561],"nm":{"C":"Cantoneira 18 × 18 · 23 un.","T":"Porca plástica · 2 un."}};
+const cache=new Map();async function im(u){if(!cache.has(u)){const b=await(await fetch(u)).blob();cache.set(u,await createImageBitmap(b));if(cache.size>14)for(const k of cache.keys())if(!k.includes('pg-')&&!k.includes('/b/')){cache.get(k).close();cache.delete(k);break}}return cache.get(u)}
+const RG={e_caixa:[0,3.5],e_pecas:[3.3,5.3],e_ferr:[5.05,9.8],e_fone:[10.9,12.5],e_passo:[12.35,15.1],e_volta:[14.95,16.9],e_paraf:[16.75,19.1],e_fim:[18.95,28.9]};
+const shot=(n,t)=>{const[a,b]=RG[n];const i=Math.round(Math.min(Math.max(t,a),b)*FPS);return im(`/shots/${n}/${String(i).padStart(5,'0')}.${'jpg'}`)};
+const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+// titulo: cada linha sobe por tras de uma mascara, na hora da palavra
+function title(lines,y,size,col,t,end=1e9){g.save();g.font=D(size);g.textAlign='left';g.fillStyle=col;const ex=sm(ph(t,end-.16,end));lines.forEach(([s,a],i)=>{if(t<a||ex>=1)return;const yy=y+i*size*1.0,w=g.measureText(s).width;let x=(W-w)/2;const st=Math.min(.022,.3/s.length);g.save();g.beginPath();g.rect(0,yy-size*.9,W,size*1.14);g.clip();
+ for(let n=0;n<s.length;n++){const k=out((t-a-n*st)/.42),adv=g.measureText(s.slice(0,n+1)).width-g.measureText(s.slice(0,n)).width;g.save();g.translate(x+adv/2,yy+(1-k)*size*1.1-ex*size*1.15);g.rotate((1-k)*.22);g.globalAlpha=c01(k*2);g.fillText(s[n],-adv/2,0);g.restore();x+=adv}g.restore()});g.restore()}
+const PS=3508/2296;let pageA=1;
+// mostra a pagina com o ponto (cx,cy) no ponto da tela (sx,sy)
+async function page(n,cx,cy,sc,sx=W/2,sy=H/2,rot=0,shadow=true){const p=await im(`/pg-${n}.png`);g.save();g.translate(sx,sy);g.rotate(rot);g.scale(sc/PS,sc/PS);g.translate(-cx*PS,-cy*PS);if(shadow){g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=70;g.shadowOffsetY=26}g.fillStyle='#fff';g.fillRect(0,0,3508,2481);g.shadowColor='transparent';g.imageSmoothingQuality='high';g.drawImage(p,0,0);g.restore()}
+const toS=(px,py,cx,cy,sc,sx=W/2,sy=H/2)=>[sx+(px-cx)*sc,sy+(py-cy)*sc];
+function touch(x,y,k,press=0){if(k<=0)return;g.save();g.globalAlpha=k;const r=46-press*9;g.fillStyle='rgba(255,255,255,.62)';g.strokeStyle='rgba(33,29,25,.75)';g.lineWidth=5;g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=18;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowColor='transparent';g.stroke();g.restore()}
+function ripple(x,y,t,a){const k=ph(t,a,a+.45);if(k<=0||k>=1)return;g.save();g.globalAlpha=1-k;g.strokeStyle='#e58f4c';g.lineWidth=9*(1-k)+2;g.beginPath();g.arc(x,y,40+90*out(k),0,7);g.stroke();g.restore()}
+const PW=700,PH=1400;
+// celular: devolve funcao que leva ponto da tela do guia (390x780) para o video
+async function phone(imgs,cx,top,s=1,rot=0){const fl=Math.sin(TT*1.7)*7,en=1-out(ph(TT,ENT[0],ENT[0]+.95));top+=fl;rot+=Math.sin(TT*.9)*.010+en*.32;const co=Math.cos(rot),si=Math.sin(rot);g.save();g.translate(cx,top+PH*s/2);g.rotate(rot);g.scale(s,s);g.translate(-PW/2,-PH/2);
+ g.shadowColor='rgba(0,0,0,.42)';g.shadowBlur=80;g.shadowOffsetY=34;g.fillStyle='#16130f';rr(-20,-20,PW+40,PH+40,86);g.fill();g.shadowColor='transparent';g.strokeStyle='#5a5048';g.lineWidth=3;g.stroke();
+ rr(0,0,PW,PH,66);g.clip();g.imageSmoothingQuality='high';for(const[i,a]of imgs){if(a<=0)continue;g.globalAlpha=a;g.drawImage(i,0,0,PW,PH)}g.restore();
+ const f=PW/390;return(x,y)=>{const a=(x*f-PW/2)*s,b=(y*f-PH/2)*s;return[cx+a*co-b*si,top+PH*s/2+a*si+b*co]}}
+const full=(i,s=1)=>{g.drawImage(i,(W-W*s)/2,(H-H*s)/2,W*s,H*s)};
+function shade(a,h=760){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,`rgba(233,226,215,${a})`);q.addColorStop(1,'rgba(233,226,215,0)');g.fillStyle=q;g.fillRect(0,0,W,h)}
+// cameras do PDF na pagina 4: [tempo, x, y, zoom]
+const K=[[6.16,1148,812,.46],[7.35,1148,812,.5],[8.0,520,1130,1.72],[8.6,535,1100,1.78],[9.3,1690,1080,1.22],[11.5,1680,950,1.42],[12.3,1240,1130,1.75],[14.2,1300,1090,1.95]];
+function kcam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],k=sm(ph(t,a[0],b[0]));return[mix(a[1],b[1],k),mix(a[2],b[2],k),Math.exp(mix(Math.log(a[3]),Math.log(b[3]),k))]}
+function nails(t){for(let i=0;i<224;i++){const c=i%32,r=i/32|0,a=2.32+(c*.018+r*.07),k=back(ph(t,a,a+.3));if(k<=0)continue;const f=ph(t,3.72+c*.004,4.06),x=70+c*30.3,y=1335+r*62-(1-c01(k))*240+f*f*900;g.save();g.translate(x,y);g.rotate((1-c01(k))*1.2+f*(c%5-2)*.5);g.globalAlpha=c01(k*2);g.strokeStyle='#4a4540';g.lineCap='round';g.lineWidth=5;g.beginPath();g.moveTo(0,-19);g.lineTo(0,17);g.stroke();g.lineWidth=6;g.beginPath();g.moveTo(-8,-20);g.lineTo(8,-20);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.6;g.beginPath();g.moveTo(-1,-15);g.lineTo(-1,11);g.stroke();g.restore()}}
+// risco de caneta que se desenha sobre o PDF
+function strip(t,a,b){const k=out(ph(t,a,a+.3))*(1-sm(ph(t,b-.2,b)));if(k<=0)return;g.save();g.fillStyle='rgba(207,207,204,.95)';g.fillRect(0,0,W,385*k);g.restore()}
+function pen(pts,a,d,t,S){const k=sm(ph(t,a,a+d));if(k<=0)return;const P=pts.map(p=>S(...p));let L=0;const l=[];for(let i=1;i<P.length;i++)L+=l[i]=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);g.save();g.strokeStyle='#d5301f';g.lineWidth=11;g.lineCap=g.lineJoin='round';g.setLineDash([L*k,L*2]);g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.setLineDash([]);if(k>=1){const e=P.at(-1),b=P.at(-2),r=Math.atan2(e[1]-b[1],e[0]-b[0]);g.beginPath();g.moveTo(e[0]-38*Math.cos(r-.55),e[1]-38*Math.sin(r-.55));g.lineTo(...e);g.lineTo(e[0]-38*Math.cos(r+.55),e[1]-38*Math.sin(r+.55));g.stroke()}g.restore()}
+let TT=0,ENT=[22.0];const DK='#1b1815',OR='#f08a3c';
+function dark(t){g.fillStyle=DK;g.fillRect(0,0,W,H);const x=W/2+Math.sin(t*.6)*380,y=960+Math.cos(t*.43)*260,q=g.createRadialGradient(x,y,40,x,y,1050);q.addColorStop(0,'rgba(196,98,34,.46)');q.addColorStop(1,'rgba(196,98,34,0)');g.fillStyle=q;g.fillRect(0,0,W,H)}
+function shake(t,a,p,d=.4){const k=1-ph(t,a,a+d);if(t<a||k<=0)return;g.translate(Math.sin(t*95)*p*k*k,Math.cos(t*83)*p*k*k)}
+function flash(t,a){const k=1-ph(t,a,a+.16);if(t>=a&&k>0){g.fillStyle=`rgba(255,255,255,${k*.6})`;g.fillRect(-60,-60,W+120,H+120)}}
+// silhueta tracejada: o montador que nao veio
+function pessoa(x,yb,h,al,t,col='#211d19'){if(al<=0)return;const s=h/100;g.save();g.translate(x,yb);g.scale(s,s);g.globalAlpha=al;g.lineWidth=1.15;g.lineCap='round';g.setLineDash([2.6,2.4]);g.lineDashOffset=-t*5;g.strokeStyle=col;g.fillStyle='rgba(255,255,255,.30)';
+ g.beginPath();g.arc(0,-88,8.6,0,7);g.fill();g.stroke();
+ g.beginPath();g.moveTo(-10.5,-92.5);g.quadraticCurveTo(-9,-101,0,-101);g.quadraticCurveTo(9,-101,10.5,-92.5);g.lineTo(16,-91.6);g.stroke();
+ g.beginPath();g.moveTo(-6,-76);g.quadraticCurveTo(-20,-75,-21,-62);g.lineTo(-23,-37);g.quadraticCurveTo(-20,-33,-16.5,-37);g.lineTo(-14,-58);g.lineTo(-13,0);g.lineTo(-2,0);g.lineTo(0,-36);g.lineTo(2,0);g.lineTo(13,0);g.lineTo(14,-58);g.lineTo(16.5,-37);g.quadraticCurveTo(20,-33,23,-37);g.lineTo(21,-62);g.quadraticCurveTo(20,-75,6,-76);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.roundRect(20,-34,20,13,2);g.moveTo(26,-34);g.lineTo(26,-38);g.lineTo(34,-38);g.lineTo(34,-34);g.fill();g.stroke();g.restore()}
+// numero grande que conta + legenda; sai para cima
+function conta(n,lab,a,cheg,b,t,col=INK){const k=back(ph(t,a,a+.35)),e=sm(ph(t,b-.16,b));if(k<=0||e>=1)return;const v=Math.round(n*out(ph(t,a,cheg)));g.save();g.textAlign='center';g.fillStyle=col;g.globalAlpha=c01(k*2)*(1-e);g.translate(W/2,450-e*160);const s=mix(.6,1,k)*(1+.05*Math.sin(Math.PI*ph(t,cheg,cheg+.25)));g.scale(s,s);g.font=D(380);g.fillText(v,0,0);g.font=D(132);g.fillStyle=TERRA;g.fillText(lab,0,130);g.restore()}
+const RY=(y,k)=>Math.sin(y*.013+k)*22+Math.sin(y*.041+k*2.3)*11+Math.sin(y*.113+k*5)*5+Math.sin(y*.29+k*1.7)*2.5+Math.sin(y*.83+k*3)*1.4;
+// folha rasgada: lado -1 esquerda, 1 direita. k = abertura
+async function metade(l,k,z,cy,dn){g.save();g.translate(W/2+l*k*820,cy+k*k*340);g.rotate(l*k*.42);const f=o=>{g.beginPath();const yy=y=>RY(y,1)+(o?l*-9+RY(y,4)*.22:0);g.moveTo(l*1500,-1300);for(let y=-1300;y<=1300;y+=5){const lim=mix(-1300,1300,dn);g.lineTo(y<=lim?yy(y):yy(y),y)}g.lineTo(l*1500,1300);g.closePath()};
+ g.save();f(1);g.clip();g.fillStyle='#efe8da';const w=3508/PS*z,h=2481/PS*z,x0=-1148*z,y0=-812*z;g.fillRect(x0,y0,w,h);g.restore();g.save();f(0);g.clip();g.fillStyle='#fff';g.fillRect(x0,y0,w,h);g.imageSmoothingQuality='high';g.drawImage(await im('/pg-1.png'),x0,y0,w,h);g.restore();g.restore()}
+function sombraTopo(a,h=820){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,`rgba(20,16,12,${a})`);q.addColorStop(1,'rgba(20,16,12,0)');g.fillStyle=q;g.fillRect(0,0,W,h)}
+async function draw(t){TT=t;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle=OLD;g.fillRect(0,0,W,H);
+ if(t<3.4){ // a caixa chega, o montador nao
+  shake(t,.36,22);full(await shot('e_caixa',t),1.03);shade(.75,900);
+  const v=sm(ph(t,1.2,1.65)),nk=ph(t,2.62,2.95);pessoa(W/2+20,1235+nk*nk*30,640*(1+.10*sm(nk)),v*(1-sm(nk)),t);
+  title([['O móvel chegou.',.14]],310,164,INK,t,1.3);title([['O montador...',1.36]],310,176,INK,t,2.62);
+  const n=back(ph(t,2.62,2.9));if(n>0){g.save();g.translate(W/2,600);g.scale(mix(1.9,1,n),mix(1.9,1,n));g.rotate(-.05);g.globalAlpha=c01(n*2);g.textAlign='center';g.font=D(430);g.fillStyle='#b3200f';g.fillText('NÃO.',0,0);g.restore()}}
+ else if(t<5.2){full(await shot('e_pecas',t),1.03);shade(.95,1000);conta(61,'peças',3.44,4.5,5.2,t);flash(t,3.4)}
+ else if(t<10.1){const cob=out(ph(t,9.0,9.75));full(await shot('e_ferr',t),1.03);shade(.95,1000);
+  conta(80,'parafusos',5.2,5.95,6.86,t);conta(224,'pregos',6.86,8.2,9.02,t);
+  if(t>=9.0){const e=ph(t,9.0,9.72),s=Math.sin(e*9)*(1-e);g.fillStyle=`rgba(24,20,17,${.55*sm(e)})`;g.fillRect(0,0,W,H);await page(1,1148,812,mix(.62,.46,sm(e)),W/2+s*230,mix(-600,1080,out(e)),s*.32-.03*sm(e))}
+  title([['E 1 papel.',9.18]],420,220,'#fff',t,10.08)}
+ else if(t<12.42){ // o papel rasga
+  dark(t);const r=ph(t,11.28,11.92),ab=Math.pow(r,1.7);ENT=[11.2];
+  if(t>11.0)await phone([[await shot('e_fone',t),1]],W/2,mix(900,430,out(ph(t,11.3,12.0))),mix(.8,1,out(ph(t,11.3,12.0))));
+  if(t<11.28){const i=await shot('e_ferr',9.8);const f=1-ph(t,10.9,11.28);full(i,1.03);g.fillStyle='rgba(24,20,17,.6)';g.fillRect(0,0,W,H);const pz=mix(.46,.5,sm(ph(t,10.1,11.28))),tr=ph(t,10.95,11.28);await page(1,1148,812,pz,W/2+Math.sin(t*90)*7*tr,1080,mix(-.03,0,ph(t,10.1,10.5)))}
+  else if(r<1){await metade(-1,ab,.5,1080,1);await metade(1,ab,.5,1080,1)}
+  sombraTopo(.75*(1-r));title([['Agora troca',10.36],['o papel...',11.2]],330,176,'#fff',t,11.74);title([['por ISTO.',11.8]],320,214,OR,t);flash(t,11.28)}
+ else if(t<14.98){dark(t);ENT=[10];const z=sm(ph(t,12.42,14.9));await phone([[await shot('e_passo',t),1]],W/2,mix(430,415,z),1);
+  title([['Uma peça',12.46],['de cada vez.',13.12]],200,146,'#fff',t,14.1);title([['No celular.',14.12]],290,186,OR,t)}
+ else if(t<16.84){dark(t);ENT=[10];const P=await phone([[await shot('e_volta',t),1]],W/2,430);title([['Você gira.',15.0]],290,196,'#fff',t,16.04);title([['Volta.',16.06]],290,196,'#fff',t);
+  const kr=sm(ph(t,15.16,15.9)),a1=sm(ph(t,15.02,15.18))*(1-ph(t,15.92,16.05));const[x,y]=P(mix(325,70,kr),mix(480,470,kr));touch(x,y,a1,1);
+  const r=ph(t,16.04,16.8);if(r>0&&r<1){g.save();const[cx,cy]=P(195,560);g.translate(cx,cy);g.globalAlpha=Math.sin(r*Math.PI);g.fillStyle='rgba(27,24,21,.8)';g.beginPath();g.arc(0,0,84,0,7);g.fill();g.fillStyle='#fff';for(const o of[-44,4]){g.beginPath();g.moveTo(o,0);g.lineTo(o+44,-36);g.lineTo(o+44,36);g.fill()}g.restore()}}
+ else if(t<19.0){full(await shot('e_paraf',t),1.06-.05*out(ph(t,16.84,17.4)));shade(1,1000);shade(.9,800);title([['E vê onde entra',16.86],['cada parafuso.',17.86]],290,158,INK,t);flash(t,16.84)}
+ else{full(await shot('e_fim',t));shade(.95,900);
+  const v=sm(ph(t,19.0,19.25)),nk=ph(t,19.9,20.25);pessoa(W/2,1560,900*(1+.12*sm(nk)),v*(1-sm(nk)),t);
+  title([['Montador?',19.04]],310,200,INK,t,19.86);title([['Não precisa.',19.92]],310,190,'#b3200f',t,20.84);
+  title([['Com o manual 3D',20.9],['da Linxia,',22.06]],290,150,INK,t,22.94);title([['qualquer pessoa',23.02],['pode montar.',23.9]],290,164,TERRA,t,24.7);
+  title([['Vende móvel',24.78],['pela internet?',25.56]],290,164,INK,t,26.4);title([['Comenta',26.46],['MANUAL',27.1]],270,190,INK,t);
+  const c=back(ph(t,26.5,26.95));if(c>0){g.save();g.translate(W/2,1420);g.scale(mix(.8,1,c),mix(.8,1,c));g.globalAlpha=c01(c);g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(-400,-62,800,124,62);g.fill();g.shadowColor='transparent';g.textAlign='left';const s='MANUAL'.slice(0,Math.floor(ph(t,27.1,27.62)*6.01));g.font=T(48,s?700:400);g.fillStyle=s?INK:'#8c847a';g.fillText(s||'Adicione um comentário',-350,17);if(s&&t%.8<.45)g.fillRect(-346+g.measureText(s).width,-28,4,54);g.font=T(42,700);g.textAlign='right';g.fillStyle=t>27.7?'#ad5a1f':'#c9c1b7';if(s)g.fillText('Publicar',350,15);g.restore();ripple(W/2+265,1420,t,27.95)}
+  flash(t,19.0);await assinatura(t,28.4,270,190)}
+}
+</script>
+<script src="logo.js"></script>

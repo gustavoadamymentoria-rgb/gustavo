@@ -8,7 +8,7 @@ function guia(){let h=fs.readFileSync('/home/user/gustavo/manual-montagem/comoda
  const R=(a,b)=>{if(!h.includes(a))throw Error('nao achei: '+a);h=h.replaceAll(a,b)};
  h=h.replace(/<link rel="(preconnect|stylesheet)"[^>]*>/g,'');h='<!doctype html><style>'+fontCss()+`
  .clean{grid-template:1fr/1fr!important}.clean .bar,.clean .ficha,.clean .top,.clean .hint,.clean #labels,.clean .leg{display:none!important}.clean #stage{grid-area:1/1!important}.hint{display:none!important}.alfa,.alfa body,.alfa .app,.alfa #stage{background:transparent!important}*{transition:none!important}::-webkit-scrollbar{display:none}</style>`+h;
- R('https://cdn.jsdelivr.net/npm/three@0.170.0/','/three/');
+ h=h.replaceAll('Guia do montador','Guia de montagem');R('https://cdn.jsdelivr.net/npm/three@0.170.0/','/three/');
  R('renderer.setAnimationLoop(() => {','window.__frame = (() => {');R('clock.getDelta()','window.__dt');
  R('performance.now() - lastUi > 120','true');R('behavior: "smooth"','behavior: "auto"');
  R('antialias: true }','antialias: true, preserveDrawingBuffer: true, alpha: true }');R('Math.min(devicePixelRatio, 1.5)','devicePixelRatio');

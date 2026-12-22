@@ -16,3 +16,8 @@
 - `manual-3d-site.mp4` (1920x1080, 2min08), `manual-3d-site-leve.mp4` (720p, para a pagina abrir rapido), `manual-3d-site-capa.jpg` (capa).
 - `fontes/site/`: cenas (`shotsc.js`), composicao e textos das legendas (`compc.html`, lista CAP), trilha (`somc.py`). Filmar: `capc.sh`. Render: `render.mjs a INICIO FIM c` (3855 quadros).
 - Capa aprovada ("Do papel ao 3D"): folha do manual rasgada + movel em 3D, quadro 144 do video. E tambem a abertura.
+
+## reel-ecommerce.mp4 ("O móvel chegou. O montador, não.")
+1080×1920, 30,5 s, 30 fps. Roteiro e legenda em `roteiro-reel-ecommerce.md`; fontes em `fontes/ecommerce/`.
+Gravar cenas: `node src/cap.mjs e_<cena> a <w> 4`. Quadros: `node src/render.mjs a <de> <ate> e`. Som: `some.py`.
+As 61 peças, os 80 parafusos e os 224 pregos que caem são a quantidade real; as medidas das placas são ilustrativas.
